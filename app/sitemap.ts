@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
         '/projects',
         '/services',
+        '/ai-solutions',
         '/social-media-management', // High priority service
         '/contact',
         '/about',

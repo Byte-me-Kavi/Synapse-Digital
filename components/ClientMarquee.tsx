@@ -1,57 +1,38 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { Reveal } from "./motion/Reveal";
 
 const clients = [
-  { name: "New Kandy Fire", logo: "/companies/new-kandy-fire.png" },
-  { name: "Mindspex Academy", logo: "/companies/mindspex.webp" },
-  { name: "Ceylon Air Duct", logo: "/companies/air-duct.png" },
+  { name: "New Kandy Fire", logo: "/companies/new-kandy-fire.png", w: 1406, h: 399 },
+  { name: "Mindspex Academy", logo: "/companies/mindspex.webp", w: 486, h: 270 },
+  { name: "Ceylon Air Duct", logo: "/companies/air-duct.png", w: 616, h: 405 },
 ];
 
-// Duplicate for seamless infinite scroll
-const marqueeClients = [...clients, ...clients, ...clients, ...clients];
+// Repeat so one half of the track always fills the viewport
+const track = [...clients, ...clients, ...clients, ...clients];
 
 export default function ClientMarquee() {
   return (
-    <section className="relative w-full py-10 md:py-14 overflow-hidden">
-      {/* Section label */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="text-center mb-8"
-      >
-        <p className="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-circuit-silver/50">
-          Trusted By Businesses Across Sri Lanka
-        </p>
-      </motion.div>
-
-      {/* Gradient fade edges */}
-      <div className="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-r from-void-black to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-void-black to-transparent z-10 pointer-events-none" />
-
-      {/* Marquee track — CSS animation instead of framer-motion for GPU compositing */}
-      <div className="flex items-center overflow-hidden">
-        <div
-          className="flex items-center gap-12 md:gap-20 animate-marquee-scroll"
-          style={{ willChange: "transform" }}
-        >
-          {marqueeClients.map((client, index) => (
-            <div
-              key={`${client.name}-${index}`}
-              className="flex-shrink-0 group"
-            >
-              <div className="relative w-28 h-14 md:w-36 md:h-16 flex items-center justify-center opacity-40 group-hover:opacity-80 transition-all duration-500 grayscale group-hover:grayscale-0">
+    <section className="border-y border-line bg-bg-soft py-12 md:py-14">
+      <div className="container-x">
+        <Reveal y={10}>
+          <p className="eyebrow mb-10 text-center">Trusted By Businesses Across Sri Lanka</p>
+        </Reveal>
+      </div>
+      <div className="marquee-pause relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
+        <div className="animate-marquee flex w-max items-center">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0 items-center gap-16 pr-16 md:gap-24 md:pr-24" aria-hidden={half === 1}>
+              {track.map((c, i) => (
                 <Image
-                  src={client.logo}
-                  alt={client.name}
-                  fill
-                  className="object-contain"
-                  sizes="144px"
+                  key={`${half}-${i}`}
+                  src={c.logo}
+                  alt={half === 0 && i < clients.length ? c.name : ""}
+                  width={c.w}
+                  height={c.h}
+                  sizes="160px"
+                  className="logo-mono h-9 w-auto md:h-11"
                 />
-              </div>
+              ))}
             </div>
           ))}
         </div>
@@ -59,4 +40,3 @@ export default function ClientMarquee() {
     </section>
   );
 }
-

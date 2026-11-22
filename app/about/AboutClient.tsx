@@ -1,293 +1,183 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Users,
-  Target,
-  Zap,
-  Award,
-  Heart,
-  TrendingUp,
-} from "lucide-react";
-import ParticleBackground from "@/components/ParticleBackground";
-import GlassCard from "@/components/GlassCard";
-import Button from "@/components/Button";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import LeaderNetwork, { type Leader } from "@/components/about/LeaderNetwork";
+
 import AnimatedCounter from "@/components/AnimatedCounter";
+import PageHero from "@/components/ui/PageHero";
+import SectionHeading from "@/components/ui/SectionHeading";
+import CTASection from "@/components/ui/CTASection";
+import EmblemWatermark from "@/components/ui/EmblemWatermark";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { BentoCard, BentoGrid } from "@/components/bento/Bento";
+import { FastVisual, PricingVisual, ResultsVisual } from "@/components/bento/visuals";
+
+const values = [
+  {
+    title: "Results-Driven",
+    description:
+      "We don't just build - we track what works. Every decision is backed by data to get you more customers.",
+  },
+  {
+    title: "Fast Delivery",
+    description:
+      "Most agencies take months. We deliver in 4-6 weeks. You start seeing results while competitors are still planning.",
+  },
+  {
+    title: "Transparent Pricing",
+    description:
+      "No hidden fees, no surprise costs. You know exactly what you pay before we start. 20% upfront, 80% on delivery.",
+  },
+];
+
+const leaders: [Leader, Leader, Leader] = [
+  {
+    name: "Hasindu Bandara",
+    role: "Director & CEO",
+    photo: "/leaders/avatar-hasindu-bandara.jpg",
+    linkedin: "https://www.linkedin.com/in/hasindu-bandara-7a227a308/",
+  },
+  {
+    name: "Kavisha Trishan",
+    role: "Director & CTO",
+    photo: "/leaders/avatar-kavisha-trishan.jpg",
+    linkedin: "https://www.linkedin.com/in/kavisha-trishan-b07066269/",
+    website: "https://kavishatrishan.me",
+  },
+  {
+    name: "Sandun Kavindu",
+    role: "Director & CRO",
+    photo: "/leaders/avatar-sandun-kavindu.jpg",
+    linkedin: "https://www.linkedin.com/in/kavindu-sandun/",
+  },
+];
+
+const stats = [
+  { value: 30, suffix: "+", label: "Projects Completed" },
+  { value: 98, suffix: "%", label: "Client Satisfaction" },
+  { value: 2, suffix: "K+", label: "Users Reached" },
+  { value: 7, suffix: "+", label: "Years Experience" },
+];
 
 export default function AboutClient() {
-  const values = [
-    {
-      icon: Target,
-      title: "Results-Driven",
-      description:
-        "We don't just build - we track what works. Every decision is backed by data to get you more customers.",
-      color: "#00C2FF",
-    },
-    {
-      icon: Zap,
-      title: "Fast Delivery",
-      description:
-        "Most agencies take months. We deliver in 4-6 weeks. You start seeing results while competitors are still planning.",
-      color: "#00FF88",
-    },
-    {
-      icon: Heart,
-      title: "Transparent Pricing",
-      description:
-        "No hidden fees, no surprise costs. You know exactly what you pay before we start. 20% upfront, 80% on delivery.",
-      color: "#FF0080",
-    },
-  ];
-
-  const stats = [
-    { value: 30, suffix: "+", label: "Projects Completed" },
-    { value: 98, suffix: "%", label: "Client Satisfaction" },
-    { value: 2, suffix: "K+", label: "Users Reached" },
-    { value: 7, suffix: "+", label: "Years Experience" },
-  ];
-
   return (
     <>
-      <Navbar />
-      <main className="relative w-full min-h-screen flex flex-col items-center">
-        <ParticleBackground className="fixed inset-0 -z-10" />
+      <PageHero
+        eyebrow="About"
+        lead="We Help Businesses"
+        accent="Get More Customers"
+        description="No fluff, no jargon. We build websites, run social media, and drive traffic through SEO. Simple."
+      />
 
-        {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center justify-center w-full px-6 sm:px-8 lg:px-12 pt-32 pb-16">
-          <div className="w-full max-w-[1400px] mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6">
-                <span className="text-signal-white">We Help Businesses </span>
-                <span className="text-synapse-blue">Get More Customers</span>
-              </h1>
-              <p className="text-lg sm:text-xl md:text-2xl text-circuit-silver max-w-3xl mx-auto">
-                No fluff, no jargon. We build websites, run social media, and
-                drive traffic through SEO. Simple.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+      {/* Stats */}
+      <section className="py-16 md:py-20">
+        <div className="container-x">
+          <Stagger className="grid grid-cols-2 border-l border-t border-line md:grid-cols-4">
+            {stats.map((s) => (
+              <StaggerItem key={s.label} className="border-b border-r border-line px-6 py-10 md:px-8 md:py-12">
+                <AnimatedCounter
+                  end={s.value}
+                  suffix={s.suffix}
+                  className="block text-5xl font-medium tracking-[-0.04em] text-fg md:text-6xl"
+                />
+                <p className="mt-3 text-sm text-muted md:text-base">{s.label}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
 
-        {/* Stats Section */}
-        <section className="relative w-full py-16 px-6 sm:px-8 lg:px-12 bg-synapse-blue/5">
-          <div className="w-full max-w-[1400px] mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="text-center"
-                >
-                  <div className="text-4xl md:text-6xl font-bold text-synapse-blue mb-2">
-                    <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <p className="text-circuit-silver text-sm md:text-base">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Our Story Section */}
-        <section className="relative w-full py-20 px-6 sm:px-8 lg:px-12">
-          <div className="w-full max-w-[1400px] mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-              >
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-                  Why We <span className="text-synapse-blue">Started This</span>
-                </h2>
-                <div className="space-y-4 text-circuit-silver text-base md:text-lg leading-relaxed">
-                  <p>
-                    Most agencies talk about &ldquo;brand storytelling&rdquo;
-                    and &ldquo;digital transformation.&rdquo; We talk about what
-                    matters: getting you more customers.
-                  </p>
-                  <p>
-                    After working with hundreds of businesses, we noticed a
-                    pattern: companies don&apos;t need fancy designs - they need
-                    more sales. They don&apos;t need 50-page proposals - they
-                    need clear pricing and fast delivery.
-                  </p>
-                  <p>
-                    So we built Synapse Digital differently. Everything we do
-                    has one goal: help your business grow. We track every click,
-                    every visitor, every sale. If something doesn&apos;t work,
-                    we change it.
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true }}
-              >
-                <GlassCard variant="dark" className="p-8">
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-4">
-                      <div className="p-3 rounded-xl bg-synapse-blue/20">
-                        <Award className="h-8 w-8 text-synapse-blue" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-signal-white">
-                          Our Mission
-                        </h3>
-                        <p className="text-circuit-silver text-sm">
-                          Make professional digital marketing affordable for
-                          every business
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <div className="p-3 rounded-xl bg-synapse-blue/20">
-                        <TrendingUp className="h-8 w-8 text-synapse-blue" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-signal-white">
-                          Our Approach
-                        </h3>
-                        <p className="text-circuit-silver text-sm">
-                          Data-driven decisions, transparent pricing, fast
-                          delivery
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <div className="p-3 rounded-xl bg-synapse-blue/20">
-                        <Users className="h-8 w-8 text-synapse-blue" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-signal-white">
-                          Who We Serve
-                        </h3>
-                        <p className="text-circuit-silver text-sm">
-                          Small businesses, startups, and companies ready to
-                          grow
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </GlassCard>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Values Section */}
-        <section className="relative w-full py-20 px-6 sm:px-8 lg:px-12 bg-linear-to-b from-void-black via-data-dark-blue/10 to-void-black">
-          <div className="w-full max-w-[1400px] mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-                What We <span className="text-synapse-blue">Believe In</span>
-              </h2>
-              <p className="text-base md:text-lg text-circuit-silver max-w-3xl mx-auto">
-                The principles that guide everything we do
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {values.map((value, index) => {
-                const Icon = value.icon;
-                return (
-                  <motion.div
-                    key={value.title}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <GlassCard
-                      variant="dark"
-                      glowEffect={true}
-                      className="h-full p-8 text-center hover:border-synapse-blue transition-all"
-                    >
-                      <div
-                        className="p-4 rounded-xl w-fit mx-auto mb-6"
-                        style={{
-                          backgroundColor: `${value.color}20`,
-                          boxShadow: `0 0 30px ${value.color}30`,
-                        }}
-                      >
-                        <Icon
-                          className="h-10 w-10"
-                          style={{ color: value.color }}
-                        />
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-bold text-signal-white mb-4">
-                        {value.title}
-                      </h3>
-                      <p className="text-circuit-silver text-sm md:text-base leading-relaxed">
-                        {value.description}
-                      </p>
-                    </GlassCard>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="relative w-full py-20 px-6 sm:px-8 lg:px-12">
-          <div className="w-full max-w-5xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <GlassCard variant="dark" className="p-10 md:p-14">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-                  Ready to{" "}
-                  <span className="text-synapse-blue">Work Together</span>?
-                </h2>
-                <p className="text-lg text-circuit-silver mb-8 max-w-2xl mx-auto">
-                  Free consultation - we&apos;ll show you exactly how to get
-                  more customers online.
+      {/* Story */}
+      <section className="py-24 md:py-32">
+        <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <SectionHeading
+            index="01"
+            eyebrow="Story"
+            lead="Why We"
+            accent="Started This"
+            className="lg:sticky lg:top-32 lg:self-start"
+          />
+          <div>
+            <Stagger className="space-y-8 text-xl leading-[1.6] text-muted md:text-2xl md:leading-[1.55]" stagger={0.12}>
+              <StaggerItem>
+                <p>
+                  Most businesses don&apos;t need fancy designs or 50-page proposals. They need{" "}
+                  <span className="text-fg">more customers</span>, clear pricing and fast delivery.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a href="/contact">
-                    <Button size="lg" variant="primary" className="px-8 py-4">
-                      Start Your Project
-                      <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                  </a>
-                  <a href="/projects">
-                    <Button size="lg" variant="ghost" className="px-8 py-4">
-                      See Our Work
-                    </Button>
-                  </a>
-                </div>
-              </GlassCard>
-            </motion.div>
+              </StaggerItem>
+              <StaggerItem>
+                <p>
+                  So that&apos;s what we do. We track every click, visitor and sale, and if something doesn&apos;t
+                  work, we change it.
+                </p>
+              </StaggerItem>
+            </Stagger>
+
+            <Reveal delay={0.15} className="mt-14">
+              <div className="rounded-3xl border border-line bg-surface p-7 shadow-(--shadow-card) md:p-9">
+                <p className="eyebrow mb-4 text-accent-text">Our mission</p>
+                <p className="text-2xl font-medium leading-snug tracking-[-0.02em] text-fg md:text-3xl">
+                  Make professional digital marketing affordable for every business.
+                </p>
+                <p className="mt-4 text-muted">
+                  For small businesses, startups and companies ready to grow.
+                </p>
+              </div>
+            </Reveal>
           </div>
-        </section>
-      </main>
-      <Footer />
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="relative overflow-hidden border-y border-line bg-bg-soft py-24 md:py-32">
+        <EmblemWatermark className="-right-24 -top-12" size="h-[26rem]" />
+        <div className="container-x relative">
+          <SectionHeading
+            index="02"
+            eyebrow="Values"
+            lead="What We"
+            accent="Believe In"
+            description="The principles that guide everything we do"
+            className="mb-14 md:mb-16"
+          />
+          <BentoGrid count={values.length}>
+            {values.map(({ title, description }, i) => (
+              <BentoCard
+                key={title}
+                index={i}
+                count={values.length}
+                title={title}
+                description={description}
+                visual={[<ResultsVisual key="r" />, <FastVisual key="f" />, <PricingVisual key="p" />][i]}
+              />
+            ))}
+          </BentoGrid>
+        </div>
+      </section>
+
+      {/* Leaders */}
+      <section className="py-24 md:py-32">
+        <div className="container-x">
+          <SectionHeading
+            index="03"
+            eyebrow="Team"
+            lead="Meet Our"
+            accent="Leaders"
+            description="The people behind Synapse Digital (Pvt) Ltd."
+            className="mb-16 md:mb-20"
+            align="center"
+          />
+          <LeaderNetwork leaders={leaders} />
+        </div>
+      </section>
+
+      <CTASection
+        lead="Ready to"
+        accent="Work Together"
+        trail="?"
+        description="Free consultation - we'll show you exactly how to get more customers online."
+        primary={{ label: "Start Your Project", href: "/contact" }}
+        secondary={{ label: "See Our Work", href: "/projects" }}
+      />
     </>
   );
 }

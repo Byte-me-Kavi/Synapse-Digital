@@ -1,7 +1,7 @@
 "use client";
 
+import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useSpring } from "framer-motion";
 
 interface AnimatedCounterProps {
   end: number;
@@ -10,8 +10,10 @@ interface AnimatedCounterProps {
   className?: string;
   delay?: number;
   decimals?: number;
+  duration?: number;
 }
 
+/** Counts up from 0 once scrolled into view. Renders inline. */
 export default function AnimatedCounter({
   end,
   prefix = "",
@@ -19,76 +21,32 @@ export default function AnimatedCounter({
   className = "",
   delay = 0,
   decimals = 0,
+  duration = 1.8,
 }: AnimatedCounterProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const [count, setCount] = useState(0);
-
-  const springValue = useSpring(0, {
-    damping: 50,
-    stiffness: 100,
-  });
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = useReducedMotion();
+  const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (isInView) {
-      const timeout = setTimeout(() => {
-        springValue.set(end);
-      }, delay * 1000);
+    if (!inView || reduce) return;
+    const controls = animate(0, end, {
+      duration,
+      delay,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => setValue(v),
+    });
+    return () => controls.stop();
+  }, [inView, end, delay, duration, reduce]);
 
-      const unsubscribe = springValue.on("change", (latest) => {
-        setCount(Number(latest.toFixed(decimals)));
-      });
-
-      return () => {
-        clearTimeout(timeout);
-        unsubscribe();
-      };
-    }
-  }, [isInView, end, springValue, delay, decimals]);
+  const shown = reduce && inView ? end : value;
+  const formatted = decimals > 0 ? shown.toFixed(decimals) : Math.round(shown).toLocaleString();
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay }}
-      className={className}
-    >
+    <span ref={ref} className={`tabular-nums ${className}`}>
       {prefix}
-      {decimals > 0 ? count.toFixed(decimals) : count.toLocaleString()}
+      {formatted}
       {suffix}
-    </motion.div>
-  );
-}
-
-export function CounterSection({
-  counters,
-  className = "",
-}: {
-  counters: Array<{
-    end: number;
-    label: string;
-    prefix?: string;
-    suffix?: string;
-  }>;
-  className?: string;
-}) {
-  return (
-    <div className={`grid grid-cols-2 md:grid-cols-4 gap-8 ${className}`}>
-      {counters.map((counter, index) => (
-        <div key={index} className="text-center">
-          <AnimatedCounter
-            end={counter.end}
-            prefix={counter.prefix}
-            suffix={counter.suffix}
-            delay={index * 0.1}
-            className="text-4xl md:text-5xl font-bold text-synapse-blue mb-2"
-          />
-          <p className="text-circuit-silver text-sm md:text-base">
-            {counter.label}
-          </p>
-        </div>
-      ))}
-    </div>
+    </span>
   );
 }

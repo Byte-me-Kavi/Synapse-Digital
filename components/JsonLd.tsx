@@ -10,6 +10,8 @@ export default function JsonLd() {
         "@type": "ProfessionalService",
         "@id": "https://synapsedigital.dev/#organization",
         "name": "Synapse Digital",
+        "legalName": "Synapse Digital (Pvt) Ltd",
+        "logo": "https://synapsedigital.dev/brand/logo-stacked-black.png",
         "image": "https://synapsedigital.dev/og-image.png",
         "url": "https://synapsedigital.dev",
         "telephone": "+94702735724",
@@ -65,21 +67,21 @@ export default function JsonLd() {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "NavLens Analytics Reports"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Heatmap & UX Audits"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
               "name": "Conversion Rate Optimization"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Network Infrastructure & Business Wi-Fi Installation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI Chatbots & Workflow Automation"
             }
           }
         ]

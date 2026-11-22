@@ -1,145 +1,113 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  X,
-  Home,
-  Briefcase,
-  Package,
-  Share2,
-  Mail,
-  Users,
-} from "lucide-react";
+import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Button from "./Button";
+import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const MENU_ITEMS = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Websites" },
+  { href: "/ai-solutions", label: "AI Solutions" },
+  { href: "/social-media-management", label: "Social Media" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const pathname = usePathname();
 
-  const menuItems = [
-    { href: "/", label: "Home", icon: Home },
-    { href: "/services", label: "Services", icon: Briefcase },
-    { href: "/projects", label: "Projects", icon: Package },
-    {
-      href: "/social-media-management",
-      label: "Social Media Management",
-      icon: Share2,
-    },
-
-    { href: "/about", label: "About", icon: Users },
-    { href: "/contact", label: "Contact", icon: Mail },
-  ];
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="md:hidden fixed inset-0 bg-void-black/90 z-100"
-          />
-
-          {/* Menu Panel */}
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="md:hidden fixed top-0 right-0 bottom-0 w-[85%] max-w-sm bg-void-black border-l border-synapse-blue/30 z-101 overflow-y-auto"
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-synapse-blue/20">
-              <h2 className="text-2xl font-bold">
-                <span className="text-signal-white">Synapse</span>
-                <span className="text-synapse-blue">Digital</span>
-              </h2>
-              <motion.button
-                whileTap={{ scale: 0.9, rotate: 90 }}
-                onClick={onClose}
-                className="p-2 rounded-xl hover:bg-synapse-blue/10"
-              >
-                <X className="w-6 h-6 text-synapse-blue" />
-              </motion.button>
-            </div>
-
-            {/* Navigation */}
-            <nav className="p-6 space-y-2">
-              {menuItems.map((item, index) => {
-                const Icon = item.icon;
-                const isActive = pathname === item.href;
+        <motion.div
+          key="mobile-menu"
+          initial={{ clipPath: "inset(0 0 100% 0)" }}
+          animate={{ clipPath: "inset(0 0 0% 0)" }}
+          exit={{ clipPath: "inset(0 0 100% 0)" }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="fixed inset-0 z-[45] flex flex-col bg-bg lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
+          <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
+          <nav className="container-x relative flex flex-1 flex-col justify-center pt-24">
+            <ul className="space-y-1">
+              {MENU_ITEMS.map((item, i) => {
+                const active = pathname === item.href;
                 return (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={onClose}
-                      className={`flex items-center gap-4 p-4 rounded-xl transition-colors group ${
-                        isActive
-                          ? "bg-synapse-blue/20 border border-synapse-blue/50"
-                          : "hover:bg-synapse-blue/10"
-                      }`}
+                  <li key={item.href} className="overflow-hidden">
+                    <motion.div
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "100%" }}
+                      transition={{ duration: 0.7, delay: 0.15 + i * 0.05, ease: EASE }}
                     >
-                      <Icon
-                        className={`w-5 h-5 transition-transform ${
-                          isActive
-                            ? "text-synapse-blue scale-110"
-                            : "text-synapse-blue group-hover:scale-110"
-                        }`}
-                      />
-                      <span
-                        className={`text-lg font-medium transition-colors ${
-                          isActive
-                            ? "text-synapse-blue"
-                            : "text-signal-white group-hover:text-synapse-blue"
-                        }`}
+                      <Link
+                        href={item.href}
+                        onClick={onClose}
+                        className="group flex items-baseline gap-4 border-b border-line py-4"
                       >
-                        {item.label}
-                      </span>
-                      <motion.div
-                        className={`ml-auto ${
-                          isActive
-                            ? "opacity-100"
-                            : "opacity-0 group-hover:opacity-100"
-                        }`}
-                        animate={{ x: [0, 5, 0] }}
-                        transition={{ duration: 1, repeat: Infinity }}
-                      >
-                        <span className="text-synapse-blue">→</span>
-                      </motion.div>
-                    </Link>
-                  </motion.div>
+                        <span className="eyebrow w-6 text-accent-text">{String(i + 1).padStart(2, "0")}</span>
+                        <span
+                          className={cn(
+                            "text-[1.9rem] font-medium leading-tight tracking-[-0.03em] transition-colors sm:text-4xl",
+                            active ? "text-fg" : "text-muted group-hover:text-fg"
+                          )}
+                        >
+                          {item.label}
+                        </span>
+                        {active && <span className="ml-auto h-1.5 w-1.5 self-center rounded-full bg-brand-gradient" />}
+                      </Link>
+                    </motion.div>
+                  </li>
                 );
               })}
-            </nav>
+            </ul>
+          </nav>
 
-            {/* CTA Section */}
-            <div className="p-6 mt-auto border-t border-synapse-blue/20">
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                className="w-full py-4 px-6 rounded-xl bg-synapse-blue text-void-black font-bold text-lg shadow-lg shadow-synapse-blue/20"
-              >
-                Get Started
-              </motion.button>
-
-              <p className="text-center text-circuit-silver text-sm mt-4">
-                Transform your digital presence
-              </p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
+            className="container-x relative space-y-6 pb-10 pt-8"
+          >
+            <Button href="/contact" size="lg" className="w-full" onClick={onClose} arrow>
+              Get Started
+            </Button>
+            <div className="flex items-center justify-between text-sm text-muted">
+              <span>Transform your digital presence</span>
+              <a href="mailto:synapsedigitaldev@gmail.com" className="inline-flex items-center gap-1 text-fg">
+                Email <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </motion.div>
-        </>
+        </motion.div>
       )}
     </AnimatePresence>
   );

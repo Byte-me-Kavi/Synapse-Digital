@@ -1,206 +1,199 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
-import ParticleBackground from "@/components/ParticleBackground";
-import GlassCard from "@/components/GlassCard";
-import Button from "@/components/Button";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { MobileStickyCTA } from "@/components/MobileOptimized";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { ArrowUpRight, BarChart3 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
+import PageHero from "@/components/ui/PageHero";
+import CTASection from "@/components/ui/CTASection";
+import { cn } from "@/lib/utils";
+
+const projects = [
+  {
+    title: "Ceylon Air Duct",
+    category: "landing",
+    description:
+      "Professional landing page for air duct cleaning services in Sri Lanka. Clean design with service showcase and contact integration.",
+    status: "Delivered",
+    tech: ["Next.js", "Responsive Design", "Contact Forms", "SEO"],
+    link: "https://ceylonairduct.com",
+    logo: { src: "/companies/air-duct.png", w: 616, h: 405 },
+  },
+  {
+    title: "Mindspex Academic",
+    category: "web",
+    description:
+      "Complete academic platform for educational services. Modern interface with course listings, student portal, and administrative features.",
+    status: "Completed",
+    tech: ["Next.js", "Dashboard", "Authentication", "Database"],
+    link: "https://www.lotusmindspexacademy.edu.lk",
+    logo: { src: "/companies/mindspex.webp", w: 486, h: 270 },
+  },
+  {
+    title: "Kandy Fire Safety",
+    category: "web",
+    description:
+      "Professional website for fire safety equipment and services. Comprehensive product catalog with inquiry system.",
+    status: "Completed",
+    tech: ["Next.js", "Product Catalog", "Contact System", "Responsive"],
+    link: "https://new-kandy-fire.vercel.app",
+    logo: { src: "/companies/new-kandy-fire.png", w: 1406, h: 399 },
+  },
+  {
+    title: "Navlens Analytics",
+    category: "saas",
+    description:
+      "Our proprietary user behavior analytics platform. Session recording, heatmaps, user tracking, and comprehensive analytics dashboard.",
+    status: "Live Platform",
+    tech: ["React", "Node.js", "PostgreSQL", "Real-time Analytics", "Session Recording"],
+    link: "https://navlens-rho.vercel.app",
+    logo: null,
+  },
+];
+
+const filters = [
+  { value: "all", label: "All Projects" },
+  { value: "web", label: "Websites" },
+  { value: "landing", label: "Landing Pages" },
+  { value: "saas", label: "SaaS Platforms" },
+];
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function ProjectsClient() {
   const [filter, setFilter] = useState("all");
-
-  const projects = [
-    {
-      title: "Ceylon Air Duct",
-      category: "landing",
-      description:
-        "Professional landing page for air duct cleaning services in Sri Lanka. Clean design with service showcase and contact integration.",
-      status: "Delivered",
-      tech: ["Next.js", "Responsive Design", "Contact Forms", "SEO"],
-      link: "https://ceylonairduct.com",
-      color: "#00C2FF",
-    },
-    {
-      title: "Mindspex Academic",
-      category: "web",
-      description:
-        "Complete academic platform for educational services. Modern interface with course listings, student portal, and administrative features.",
-      status: "Completed",
-      tech: ["Next.js", "Dashboard", "Authentication", "Database"],
-      link: "https://www.lotusmindspexacademy.edu.lk",
-      color: "#00FF88",
-    },
-    {
-      title: "Kandy Fire Safety",
-      category: "web",
-      description:
-        "Professional website for fire safety equipment and services. Comprehensive product catalog with inquiry system.",
-      status: "Completed",
-      tech: ["Next.js", "Product Catalog", "Contact System", "Responsive"],
-      link: "https://new-kandy-fire.vercel.app",
-      color: "#FF0080",
-    },
-    {
-      title: "Navlens Analytics",
-      category: "saas",
-      description:
-        "Our proprietary user behavior analytics platform. Session recording, heatmaps, user tracking, and comprehensive analytics dashboard.",
-      status: "Live Platform",
-      tech: [
-        "React",
-        "Node.js",
-        "PostgreSQL",
-        "Real-time Analytics",
-        "Session Recording",
-      ],
-      link: "https://navlens-rho.vercel.app",
-      color: "#FFD700",
-    },
-  ];
-
-  const filteredProjects =
-    filter === "all" ? projects : projects.filter((p) => p.category === filter);
+  const filtered = filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
     <>
-      <Navbar />
-      <main className="relative w-full min-h-screen flex flex-col items-center">
-        <ParticleBackground className="fixed inset-0 -z-10" />
-
-        {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center justify-center w-full px-6 sm:px-8 lg:px-12 pt-32 pb-16">
-          <div className="w-full max-w-[1400px] mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6">
-                <span className="text-signal-white">Our </span>
-                <span className="text-synapse-blue">Projects</span>
-              </h1>
-              <p className="text-lg sm:text-xl md:text-2xl text-circuit-silver max-w-3xl mx-auto mb-10">
-                Explore our completed projects and live platforms
-              </p>
-
-              {/* Filter Buttons */}
-              <div className="flex flex-wrap justify-center gap-4">
-                {[
-                  { value: "all", label: "All Projects" },
-                  { value: "web", label: "Websites" },
-                  { value: "landing", label: "Landing Pages" },
-                  { value: "saas", label: "SaaS Platforms" },
-                ].map((cat) => (
-                  <motion.button
-                    key={cat.value}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setFilter(cat.value)}
-                    className={`px-6 py-2 rounded-lg font-medium transition-all ${
-                      filter === cat.value
-                        ? "bg-synapse-blue text-void-black"
-                        : "glass-dark text-circuit-silver hover:text-synapse-blue"
-                    }`}
-                  >
-                    {cat.label}
-                  </motion.button>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Projects Grid */}
-        <section className="relative w-full py-20 px-6 sm:px-8 lg:px-12">
-          <div className="w-full max-w-[1400px] mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {filteredProjects.map((project, index) => (
-                <motion.div
-                  key={project.title}
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  layout
+      <PageHero
+        eyebrow="Work"
+        lead="Our"
+        accent="Projects"
+        description="Explore our completed projects and live platforms"
+      >
+        <LayoutGroup>
+          <div role="tablist" aria-label="Filter projects" className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-surface/70 p-1 backdrop-blur">
+            {filters.map((f) => {
+              const active = filter === f.value;
+              return (
+                <button
+                  key={f.value}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(f.value)}
+                  className={cn(
+                    "relative rounded-full px-4 py-2 text-sm transition-colors duration-300",
+                    active ? "text-bg" : "text-muted hover:text-fg"
+                  )}
                 >
-                  <GlassCard
-                    variant="dark"
-                    className="h-full group hover:border-synapse-blue/50 transition-all"
-                  >
-                    <div className="p-8 space-y-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <span
-                          className="text-xs font-bold px-3 py-1 rounded-full"
-                          style={{
-                            backgroundColor: `${project.color}20`,
-                            color: project.color,
-                          }}
-                        >
-                          {project.category.toUpperCase()}
-                        </span>
-                        <span className="px-3 py-1 text-xs font-semibold bg-synapse-blue/20 text-synapse-blue rounded-full border border-synapse-blue/40">
-                          {project.status}
-                        </span>
+                  {active && (
+                    <motion.span
+                      layoutId="project-filter"
+                      className="absolute inset-0 rounded-full bg-fg"
+                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative">{f.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
+      </PageHero>
+
+      <section className="py-20 md:py-28">
+        <div className="container-x">
+          <motion.div layout className="grid gap-6 md:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+              {filtered.map((p, i) => (
+                <motion.article
+                  key={p.title}
+                  layout
+                  initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
+                  transition={{ duration: 0.7, delay: i * 0.06, ease: EASE }}
+                  className="group"
+                >
+                  <a href={p.link} target="_blank" rel="noopener noreferrer" className="block">
+                    {/* Visual */}
+                    <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-bg-soft">
+                      <div aria-hidden className="bg-grid absolute inset-0 opacity-80" />
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                        style={{
+                          background:
+                            "radial-gradient(60% 60% at 50% 100%, rgba(255,52,137,0.18), transparent 70%), radial-gradient(40% 40% at 90% 0%, rgba(255,125,180,0.14), transparent 70%)",
+                        }}
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center p-12 transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+                        {p.logo ? (
+                          <Image
+                            src={p.logo.src}
+                            alt={`${p.title} logo`}
+                            width={p.logo.w}
+                            height={p.logo.h}
+                            sizes="(min-width: 768px) 40vw, 80vw"
+                            className="h-auto max-h-28 w-auto max-w-[70%] object-contain drop-shadow-sm"
+                          />
+                        ) : (
+                          <div className="flex items-center gap-3">
+                            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-gradient text-paper shadow-[0_12px_32px_-8px_rgb(117_66_216/0.6)]">
+                              <BarChart3 className="h-6 w-6" />
+                            </span>
+                            <span className="text-3xl font-medium tracking-[-0.03em] text-fg">
+                              Nav<span className="serif-accent text-gradient">lens</span>
+                            </span>
+                          </div>
+                        )}
                       </div>
+                      <span className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-bg/80 text-fg backdrop-blur transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-accent group-hover:text-on-accent">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/80 px-3 py-1 text-xs text-fg backdrop-blur">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        {p.status}
+                      </span>
+                    </div>
 
-                      <h3 className="text-2xl font-bold text-signal-white group-hover:text-synapse-blue transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-circuit-silver text-base leading-relaxed">
-                        {project.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2 pt-2">
-                        {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-3 py-1 rounded-full text-xs font-medium glass-dark text-circuit-silver"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="pt-4">
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block"
-                        >
-                          <Button
-                            variant="primary"
-                            size="lg"
-                            className="w-full group/btn"
-                            style={{ backgroundColor: project.color }}
-                          >
-                            <ExternalLink className="mr-2 h-4 w-4 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-                            Visit Website
-                          </Button>
-                        </a>
+                    {/* Meta */}
+                    <div className="flex items-start justify-between gap-6 px-1">
+                      <div>
+                        <p className="eyebrow mb-3 text-accent-text">{p.category.toUpperCase()}</p>
+                        <h3 className="mb-3 text-2xl font-medium tracking-[-0.025em] text-fg md:text-3xl">
+                          <span className="link-underline">{p.title}</span>
+                        </h3>
+                        <p className="max-w-lg leading-relaxed text-muted">{p.description}</p>
+                        <ul className="mt-5 flex flex-wrap gap-2">
+                          {p.tech.map((t) => (
+                            <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                        <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-fg">
+                          Visit Website
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </span>
                       </div>
                     </div>
-                  </GlassCard>
-                </motion.div>
+                  </a>
+                </motion.article>
               ))}
-            </div>
-          </div>
-        </section>
-      </main>
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
 
-      {/* Mobile Sticky CTA */}
-      <MobileStickyCTA
-        primaryText="Start Project"
-        secondaryText="View All"
-        onPrimaryClick={() => console.log("Start Project")}
-        onSecondaryClick={() => console.log("View All")}
-        showOnScroll={true}
+      <CTASection
+        lead="Ready to"
+        accent="Work Together"
+        trail="?"
+        description="Free consultation - we'll show you exactly how to get more customers online."
+        primary={{ label: "Start Project", href: "/contact" }}
       />
-
-      <Footer />
     </>
   );
 }

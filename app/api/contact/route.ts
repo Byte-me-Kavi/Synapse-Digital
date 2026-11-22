@@ -1,10 +1,54 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+/** Escape text so user input can't inject markup into the HTML email. */
+function escapeHtml(value: string): string {
+    return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+/** Read a field as a trimmed string, capped to a maximum length. */
+function field(body: Record<string, unknown>, key: string, max: number): string {
+    const v = body[key];
+    return typeof v === 'string' ? v.trim().slice(0, max) : '';
+}
+
+const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
+
 export async function POST(req: Request) {
     try {
-        const body = await req.json();
-        const { name, email, company, phone, service, message } = body;
+        let body: Record<string, unknown>;
+        try {
+            const parsed = await req.json();
+            body = parsed && typeof parsed === 'object' ? parsed : {};
+        } catch {
+            return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+        }
+
+        // Same rules as the form, enforced server-side
+        const raw = {
+            name: field(body, 'name', 100),
+            email: field(body, 'email', 254),
+            company: field(body, 'company', 150),
+            phone: field(body, 'phone', 40),
+            service: field(body, 'service', 80),
+            message: field(body, 'message', 5000),
+        };
+        if (!raw.name || !raw.service || raw.message.length < 5 || !EMAIL_RE.test(raw.email)) {
+            return NextResponse.json({ error: 'Please fill in all required fields correctly' }, { status: 400 });
+        }
+
+        // Escaped copies for the HTML body
+        const name = escapeHtml(raw.name);
+        const email = escapeHtml(raw.email);
+        const company = escapeHtml(raw.company);
+        const phone = escapeHtml(raw.phone);
+        const service = escapeHtml(raw.service);
+        const message = escapeHtml(raw.message);
 
         const transporter = nodemailer.createTransport({
             service: 'gmail',
@@ -17,8 +61,17 @@ export async function POST(req: Request) {
         const mailOptions = {
             from: process.env.GMAIL_USER,
             to: process.env.GMAIL_USER, // Sending to yourself
-            replyTo: email,
+            replyTo: raw.email,
             subject: `New Contact Form Submission - Synapse Digital`,
+            text: [
+                `Name: ${raw.name}`,
+                `Email: ${raw.email}`,
+                `Company: ${raw.company || 'Not provided'}`,
+                `Phone: ${raw.phone || 'Not provided'}`,
+                `Service: ${raw.service}`,
+                '',
+                raw.message,
+            ].join("\n"),
             html: `
         <!DOCTYPE html>
         <html>
@@ -58,7 +111,7 @@ export async function POST(req: Request) {
                     </div>
                     <div class="field">
                       <div class="field-label">Email</div>
-                      <div class="field-value"><a href="mailto:${email}" style="color: #00C2FF; text-decoration: none;">${email}</a></div>
+                      <div class="field-value"><a href="mailto:${encodeURIComponent(raw.email)}" style="color: #00C2FF; text-decoration: none;">${email}</a></div>
                     </div>
                   </div>
 

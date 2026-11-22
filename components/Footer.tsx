@@ -1,227 +1,160 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { SiFacebook, SiGithub, SiLinkedin, SiTiktok, SiX } from "react-icons/si";
+import Logo from "./Logo";
+import Slogan from "./Slogan";
+import { Reveal } from "./motion/Reveal";
+import EmblemWatermark from "@/components/ui/EmblemWatermark";
 
-import { motion } from "framer-motion";
-import { Github, Linkedin, Twitter, Mail, Facebook } from "lucide-react";
-import { FaTiktok } from "react-icons/fa6";
+const LINKS = {
+  services: [
+    { name: "Websites", href: "/services" },
+    { name: "AI Solutions", href: "/ai-solutions" },
+    { name: "Social Media", href: "/social-media-management" },
+    { name: "Network Infrastructure", href: "/#network-infrastructure" },
+  ],
+  company: [
+    { name: "About Us", href: "/about" },
+    { name: "Our Work", href: "/projects" },
+    { name: "Contact", href: "/contact" },
+  ],
+  legal: [
+    { name: "Privacy Policy", href: "/privacy" },
+    { name: "Terms of Service", href: "/terms" },
+    { name: "Refund Policy", href: "/refund-policy" },
+  ],
+};
+
+const SOCIALS = [
+  { icon: SiFacebook, href: "https://www.facebook.com/profile.php?id=61585913559432", label: "Facebook" },
+  { icon: SiTiktok, href: "https://www.tiktok.com/@synapse_digital_dev", label: "TikTok" },
+  { icon: SiGithub, href: "#", label: "GitHub" },
+  { icon: SiLinkedin, href: "#", label: "LinkedIn" },
+  { icon: SiX, href: "#", label: "Twitter" },
+  { icon: Mail, href: "mailto:synapsedigitaldev@gmail.com", label: "Email" },
+];
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const external = href.startsWith("http");
+  const cls = "link-underline text-[0.95rem] text-muted hover:text-fg";
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={cls}>
+      {children}
+    </Link>
+  );
+}
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h3 className="eyebrow mb-5">{title}</h3>
+      <ul className="space-y-3">{children}</ul>
+    </div>
+  );
+}
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
-  const links = {
-    services: [
-      { name: "Web Solutions", href: "/services" },
-      { name: "NavLens Analytics", href: "https://www.navlensanalytics.com" },
-      { name: "Social Media", href: "/social-media-management" },
-
-    ],
-    company: [
-      { name: "About Us", href: "/about" },
-      { name: "Our Work", href: "/projects" },
-      { name: "Contact", href: "/contact" },
-    ],
-    legal: [
-      { name: "Privacy Policy", href: "/privacy" },
-      { name: "Terms of Service", href: "/terms" },
-      { name: "Refund Policy", href: "/refund-policy" },
-    ],
-  };
-
-  const socials = [
-    { icon: Facebook, href: "https://www.facebook.com/profile.php?id=61585913559432", label: "Facebook" },
-    { icon: FaTiktok, href: "https://www.tiktok.com/@synapse_digital_dev", label: "TikTok" },
-    { icon: Github, href: "#", label: "GitHub" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Mail, href: "mailto:synapsedigitaldev@gmail.com", label: "Email" },
-  ];
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-transparent border-t border-synapse-blue/20 backdrop-blur-sm">
-      <div className="w-full max-w-350 mx-auto px-6 sm:px-8 lg:px-12 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+    <footer className="relative overflow-hidden border-t border-line bg-bg-soft">
+      <div className="container-x pb-10 pt-20 md:pt-28">
+        {/* Statement */}
+        <Reveal>
+          <div className="flex flex-col justify-between gap-10 border-b border-line pb-16 md:flex-row md:items-end">
+            <p className="font-mono text-4xl tracking-[-0.02em] text-fg md:text-6xl">
+              <Slogan />
+            </p>
+            <a
+              href="mailto:synapsedigitaldev@gmail.com"
+              className="group inline-flex items-center gap-3 text-lg text-fg md:text-xl"
             >
-              <div className="flex items-center space-x-2 mb-4">
-                <span className="text-3xl font-black text-signal-white">
-                  SYNAPSE
-                </span>
-                <span className="text-3xl font-black text-synapse-blue">
-                  DIGITAL
-                </span>
-              </div>
-              <p className="text-circuit-silver mb-6 max-w-sm">
-                Connecting Vision to Digital Reality. Bold web solutions,
-                analytics, and growth strategies for the modern digital age.
-              </p>
-              <div className="flex space-x-4">
-                {socials.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <motion.a
-                      key={social.label}
-                      href={social.href}
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="p-2 glass rounded-lg hover:bg-synapse-blue/20 transition-all duration-300"
-                      aria-label={social.label}
-                    >
-                      <Icon className="h-5 w-5 text-circuit-silver hover:text-synapse-blue transition-colors" />
-                    </motion.a>
-                  );
-                })}
-              </div>
-              
-
-              
-
-            </motion.div>
+              <span className="link-underline">synapsedigitaldev@gmail.com</span>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-strong transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-accent group-hover:text-on-accent">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </a>
           </div>
+        </Reveal>
 
-          {/* Contact Column */}
-          <div>
-            <h3 className="text-signal-white font-bold mb-4">Contact</h3>
-            <ul className="space-y-2">
-              <motion.li
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 pt-16 md:grid-cols-4 lg:grid-cols-[1.5fr_1.4fr_1fr_1fr_1fr]">
+          {/* Brand */}
+          <div className="col-span-2 lg:col-span-1">
+            <Logo className="h-7" />
+            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-muted">
+              Connecting Vision to Digital Reality. Bold web solutions, analytics, and growth strategies for the
+              modern digital age.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {SOCIALS.map(({ icon: Icon, href, label }) => (
                 <a
-                  href="mailto:synapsedigitaldev@gmail.com"
-                  className="text-circuit-silver hover:text-synapse-blue transition-colors duration-300 text-sm"
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:text-fg"
                 >
-                  synapsedigitaldev@gmail.com
+                  <Icon className="h-4 w-4" />
                 </a>
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.05 }}
-                viewport={{ once: true }}
-              >
-                <a
-                  href="tel:+94702735724"
-                  className="text-circuit-silver hover:text-synapse-blue transition-colors duration-300 text-sm"
-                >
-                  +94 70 273 5724
-                </a>
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.15 }}
-                viewport={{ once: true }}
-              >
-                <span className="text-circuit-silver text-sm">
-                  Kirulapone, Colombo 5
-                </span>
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-                viewport={{ once: true }}
-              >
-                <span className="text-circuit-silver text-sm">
-                  24/7 - All Days
-                </span>
-              </motion.li>
-            </ul>
+              ))}
+            </div>
           </div>
 
-          {/* Services Column */}
-          <div>
-            <h3 className="text-signal-white font-bold mb-4">Services</h3>
-            <ul className="space-y-2">
-              {links.services.map((link, i) => (
-                <motion.li
-                  key={link.name}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  viewport={{ once: true }}
-                >
-                  <a
-                    href={link.href}
-                    className="text-circuit-silver hover:text-synapse-blue transition-colors duration-300"
-                  >
-                    {link.name}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
+          <Column title="Contact">
+            <li>
+              <a href="mailto:synapsedigitaldev@gmail.com" className="link-underline text-[0.95rem] text-muted [overflow-wrap:anywhere] hover:text-fg">
+                synapsedigitaldev@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+94702735724" className="link-underline text-[0.95rem] text-muted hover:text-fg">
+                +94 70 273 5724
+              </a>
+            </li>
+            <li className="text-[0.95rem] text-muted">Kirulapone, Colombo 5</li>
+            <li className="inline-flex items-center gap-2 text-[0.95rem] text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
+              24/7 - All Days
+            </li>
+          </Column>
 
-          {/* Company Column */}
-          <div>
-            <h3 className="text-signal-white font-bold mb-4">Company</h3>
-            <ul className="space-y-2">
-              {links.company.map((link, i) => (
-                <motion.li
-                  key={link.name}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  viewport={{ once: true }}
-                >
-                  <a
-                    href={link.href}
-                    className="text-circuit-silver hover:text-synapse-blue transition-colors duration-300"
-                  >
-                    {link.name}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
+          <Column title="Services">
+            {LINKS.services.map((l) => (
+              <li key={l.name}>
+                <FooterLink href={l.href}>{l.name}</FooterLink>
+              </li>
+            ))}
+          </Column>
 
-          {/* Legal Column */}
-          <div>
-            <h3 className="text-signal-white font-bold mb-4">Legal</h3>
-            <ul className="space-y-2">
-              {links.legal.map((link, i) => (
-                <motion.li
-                  key={link.name}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  viewport={{ once: true }}
-                >
-                  <a
-                    href={link.href}
-                    className="text-circuit-silver hover:text-synapse-blue transition-colors duration-300"
-                  >
-                    {link.name}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
+          <Column title="Company">
+            {LINKS.company.map((l) => (
+              <li key={l.name}>
+                <FooterLink href={l.href}>{l.name}</FooterLink>
+              </li>
+            ))}
+          </Column>
+
+          <Column title="Legal">
+            {LINKS.legal.map((l) => (
+              <li key={l.name}>
+                <FooterLink href={l.href}>{l.name}</FooterLink>
+              </li>
+            ))}
+          </Column>
         </div>
 
-        {/* Bottom Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-12 pt-8 border-t border-circuit-silver/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
-        >
-          <p className="text-circuit-silver text-sm">
-            © {currentYear} Synapse Digital. All rights reserved.
-          </p>
-          <p className="text-circuit-silver text-sm">
-            Powered by Synapse Digital
-          </p>
-        </motion.div>
+        <div className="mt-20 flex flex-col gap-3 border-t border-line pt-8 text-sm text-subtle md:flex-row md:items-center md:justify-between">
+          <p>© {year} Synapse Digital (Pvt) Ltd. All rights reserved.</p>
+          <p>Powered by Synapse Digital</p>
+        </div>
       </div>
 
-      {/* Decorative Gradient */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-synapse-blue to-transparent opacity-50"></div>
+      {/* Oversized emblem watermark */}
+      <EmblemWatermark className="-bottom-24 -right-16" drift={40} />
     </footer>
   );
 }
