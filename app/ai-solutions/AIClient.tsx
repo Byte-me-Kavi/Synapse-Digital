@@ -37,9 +37,23 @@ export default function AIClient() {
     <>
       <PageHero
         eyebrow="AI Solutions"
-        lead="AI That Works"
-        accent="For Your Business"
-        description="Chatbots that answer your customers 24/7, and automations that take repetitive work off your team."
+        lead="AI Is The New"
+        accent="Electricity."
+        description={
+          <>
+            <span className="block italic text-fg/90">
+              &ldquo;Just as electricity transformed almost everything 100 years ago, today I actually have a hard
+              time thinking of an industry that I don&apos;t think AI will transform in the next several years.&rdquo;
+            </span>
+            <span className="mt-6 flex items-center gap-3 text-base not-italic">
+              <span className="h-px w-8 bg-line-strong" />
+              <span>
+                <span className="font-medium text-fg">Andrew Ng</span>
+                <span className="text-subtle"> · AI Researcher, Educator &amp; Entrepreneur</span>
+              </span>
+            </span>
+          </>
+        }
       />
 
       <section className="py-24 md:py-32">
