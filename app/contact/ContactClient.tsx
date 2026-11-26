@@ -50,8 +50,8 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    content: "Kirulapone, Colombo 5, Sri Lanka",
-    link: "https://maps.google.com/?q=Kirulapone+Colombo+5+Sri+Lanka",
+    content: "Colombo, Sri Lanka",
+    link: "https://maps.google.com/?q=Colombo+Sri+Lanka",
   },
   { icon: Clock, title: "Business Hours", content: "24/7 - All Days" },
 ];

@@ -163,7 +163,7 @@ export default function TermsPage() {
             <p className="text-muted">
               Phone: <a href="tel:+94702735724" className="text-accent-text hover:underline">+94 70 273 5724</a>
             </p>
-            <p className="text-muted">Kirulapone, Colombo 5, Sri Lanka</p>
+            <p className="text-muted">Colombo, Sri Lanka</p>
           </div>
         </LegalSection>
     </LegalShell>

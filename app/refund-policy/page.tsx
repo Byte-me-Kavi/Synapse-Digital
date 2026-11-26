@@ -164,7 +164,7 @@ export default function RefundPolicyPage() {
             <p className="text-muted">
               Phone: <a href="tel:+94702735724" className="text-accent-text hover:underline">+94 70 273 5724</a>
             </p>
-            <p className="text-muted">Kirulapone, Colombo 5, Sri Lanka</p>
+            <p className="text-muted">Colombo, Sri Lanka</p>
             <p className="text-muted text-sm mt-2">Available 24/7 - All Days</p>
           </div>
           <Button href="/contact" size="lg" className="mt-2" arrow>

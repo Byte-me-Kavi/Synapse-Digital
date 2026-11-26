@@ -97,8 +97,8 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "LK-1", // Western Province
     "geo.placename": "Colombo",
-    "geo.position": "6.8968;79.8769", // Kirulapone coordinates
-    ICBM: "6.8968, 79.8769",
+    "geo.position": "6.9271;79.8612", // Colombo
+    ICBM: "6.9271, 79.8612",
   },
 };
 

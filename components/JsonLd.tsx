@@ -19,16 +19,14 @@ export default function JsonLd() {
         "priceRange": "$$$",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Kirulapone",
-          "addressLocality": "Colombo 5",
+          "addressLocality": "Colombo",
           "addressRegion": "Western Province",
-          "postalCode": "00500",
           "addressCountry": "LK"
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 6.8968,
-          "longitude": 79.8769
+          "latitude": 6.9271,
+          "longitude": 79.8612
         },
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
