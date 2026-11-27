@@ -1,6 +1,7 @@
 "use client";
 
-import LeaderNetwork, { type Leader } from "@/components/about/LeaderNetwork";
+import LeaderNetwork from "@/components/about/LeaderNetwork";
+import { LEADERS } from "@/lib/leaders";
 
 import AnimatedCounter from "@/components/AnimatedCounter";
 import PageHero from "@/components/ui/PageHero";
@@ -26,28 +27,6 @@ const values = [
     title: "Transparent Pricing",
     description:
       "No hidden fees, no surprise costs. You know exactly what you pay before we start. 20% upfront, 80% on delivery.",
-  },
-];
-
-const leaders: [Leader, Leader, Leader] = [
-  {
-    name: "Hasindu Bandara",
-    role: "Director & CEO",
-    photo: "/leaders/avatar-hasindu-bandara.jpg",
-    linkedin: "https://www.linkedin.com/in/hasindu-bandara-7a227a308/",
-  },
-  {
-    name: "Kavisha Trishan",
-    role: "Director & CTO",
-    photo: "/leaders/avatar-kavisha-trishan.jpg",
-    linkedin: "https://www.linkedin.com/in/kavisha-trishan-b07066269/",
-    website: "https://kavishatrishan.me",
-  },
-  {
-    name: "Sandun Kavindu",
-    role: "Director & CRO",
-    photo: "/leaders/avatar-sandun-kavindu.jpg",
-    linkedin: "https://www.linkedin.com/in/kavindu-sandun/",
   },
 ];
 
@@ -166,7 +145,7 @@ export default function AboutClient() {
             className="mb-16 md:mb-20"
             align="center"
           />
-          <LeaderNetwork leaders={leaders} />
+          <LeaderNetwork leaders={LEADERS} />
         </div>
       </section>
 

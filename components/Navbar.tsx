@@ -9,12 +9,12 @@ import Button from "./Button";
 import ThemeToggle from "./theme/ThemeToggle";
 import MobileMenu from "./MobileMenu";
 import { cn } from "@/lib/utils";
+import { SERVICES } from "@/lib/services";
+import { ChevronDown } from "lucide-react";
 
 export const NAV_LINKS = [
   { name: "Home", href: "/" },
-  { name: "Websites", href: "/services" },
-  { name: "AI Solutions", href: "/ai-solutions" },
-  { name: "Social Media", href: "/social-media-management" },
+  { name: "Services", href: "#services-menu" }, // dropdown (see SERVICES)
   { name: "Projects", href: "/projects" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
@@ -24,6 +24,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const { scrollY, scrollYProgress } = useScroll();
@@ -39,6 +40,7 @@ export default function Navbar() {
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setMenuOpen(false);
+    setServicesOpen(false);
   }
 
   return (
@@ -72,6 +74,81 @@ export default function Navbar() {
           {/* Desktop links */}
           <ul className="hidden items-center lg:flex" onMouseLeave={() => setHovered(null)}>
             {NAV_LINKS.map((link) => {
+              if (link.name === "Services") {
+                const activeService = SERVICES.some((sv) => pathname === sv.path);
+                return (
+                  <li
+                    key="services"
+                    className="relative"
+                    onMouseEnter={() => {
+                      setHovered("services");
+                      setServicesOpen(true);
+                    }}
+                    onMouseLeave={() => setServicesOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      aria-controls="services-menu"
+                      onClick={() => setServicesOpen((o) => !o)}
+                      className={cn(
+                        "relative z-10 flex items-center gap-1 whitespace-nowrap px-3 py-2 text-base font-medium transition-colors duration-300 xl:px-4",
+                        activeService ? "text-fg" : "text-muted hover:text-fg"
+                      )}
+                    >
+                      Services
+                      <ChevronDown className={cn("h-4 w-4 transition-transform duration-300", servicesOpen && "rotate-180")} />
+                      {activeService && (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-brand-gradient"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </button>
+                    <AnimatePresence>
+                      {hovered === "services" && (
+                        <motion.span
+                          layoutId="nav-hover"
+                          className="absolute inset-0 rounded-full bg-fg/[0.05]"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                        />
+                      )}
+                    </AnimatePresence>
+                    {/* Always in the DOM (crawlable links); shown on hover/focus */}
+                    <div
+                      id="services-menu"
+                      className={cn(
+                        "absolute left-1/2 top-full z-20 w-[34rem] -translate-x-1/2 pt-3 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                        servicesOpen
+                          ? "visible translate-y-0 opacity-100"
+                          : "invisible -translate-y-1 opacity-0 focus-within:visible focus-within:translate-y-0 focus-within:opacity-100"
+                      )}
+                    >
+                      <ul className="grid grid-cols-2 gap-1 rounded-2xl border border-line bg-bg/95 p-2 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35)] backdrop-blur-xl">
+                        {SERVICES.map((sv) => (
+                          <li key={sv.key}>
+                            <Link
+                              href={sv.path}
+                              onClick={() => setServicesOpen(false)}
+                              className={cn(
+                                "block rounded-xl px-4 py-3 transition-colors hover:bg-fg/[0.05]",
+                                pathname === sv.path && "bg-accent-soft"
+                              )}
+                            >
+                              <span className="block text-[0.95rem] font-medium text-fg">{sv.name}</span>
+                              <span className="mt-0.5 block text-xs text-muted">{sv.blurb}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                );
+              }
               const active = pathname === link.href;
               return (
                 <li key={link.href} className="relative">

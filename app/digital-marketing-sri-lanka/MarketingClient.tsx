@@ -6,6 +6,11 @@ import CTASection from "@/components/ui/CTASection";
 import EmblemWatermark from "@/components/ui/EmblemWatermark";
 import { CaseStudies, PlatformStrip } from "@/components/social/SocialShared";
 import { BentoCard, BentoGrid } from "@/components/bento/Bento";
+import FeatureGrid from "@/components/services/FeatureGrid";
+import ProcessSection from "@/components/services/ProcessSection";
+import FAQSection, { type FAQ } from "@/components/services/FAQSection";
+import RelatedServices from "@/components/services/RelatedServices";
+import { BarChart3, Compass, Facebook, Instagram, LineChart, Megaphone, PenLine, Search, Target, Users } from "lucide-react";
 import {
   CadenceVisual,
   LogoDesignVisual,
@@ -84,14 +89,77 @@ const packages = [
   },
 ];
 
-export default function SocialMediaPage() {
+const marketing = [
+  {
+    icon: Facebook,
+    title: "Facebook Advertising",
+    description: "Campaigns aimed at the right people by location, interests and behavior, built to bring enquiries and sales.",
+  },
+  {
+    icon: Instagram,
+    title: "Instagram Advertising",
+    description: "Eye-catching feed, Stories and Reels ads that put your products in front of the audience most likely to buy.",
+  },
+  {
+    icon: PenLine,
+    title: "Content Marketing",
+    description: "Useful posts, videos and articles that build trust and keep your brand in front of customers.",
+  },
+  {
+    icon: Compass,
+    title: "Marketing Strategy",
+    description: "A clear plan for which channels to use, who to target and what to say, based on your goals and budget.",
+  },
+  {
+    icon: Megaphone,
+    title: "Campaign Management",
+    description: "We set up, run and optimize your campaigns, and adjust budgets toward what's working.",
+  },
+  {
+    icon: LineChart,
+    title: "Google, TikTok & YouTube Ads",
+    description: "When your customers are elsewhere, we extend campaigns to Google, TikTok and YouTube.",
+  },
+];
+
+const steps = [
+  { icon: Search, title: "Audit", text: "We review your current pages, content and competitors to find what's working." },
+  { icon: Target, title: "Plan", text: "We agree goals, audience, channels and budget, and plan your content." },
+  { icon: Users, title: "Launch", text: "We create the content and ads, publish on schedule and manage the community." },
+  { icon: BarChart3, title: "Report & improve", text: "Monthly reports show results, and we keep improving what performs best." },
+];
+
+const faqs: FAQ[] = [
+  {
+    q: "Which platforms do you manage?",
+    a: "Mainly Facebook, Instagram, TikTok and YouTube, plus Google Ads. We recommend the platforms where your customers actually spend their time.",
+  },
+  {
+    q: "Do you create the content as well as post it?",
+    a: "Yes. We design the graphics, edit reels and short videos, write captions and research hashtags, then post on a regular schedule.",
+  },
+  {
+    q: "How much should I spend on ads?",
+    a: "It depends on your goals, audience and competition. We'll recommend a starting budget in your quote. Ad spend is paid to the platforms separately from our management fee.",
+  },
+  {
+    q: "How will I know if it's working?",
+    a: "You get a monthly report covering follower growth, engagement, best-performing content and ad results, with recommendations for the next month.",
+  },
+  {
+    q: "Can I customize a package?",
+    a: "Yes. The packages are starting points, and every plan can be adjusted to your business, platforms and budget.",
+  },
+];
+
+export default function MarketingClient() {
   return (
     <>
       <PageHero
-        eyebrow="Social Media"
-        lead="Social Media"
-        accent="Management"
-        description="We create content, post it, run your ads and grow your followers. You focus on running your business."
+        eyebrow="Digital Marketing"
+        lead="Digital Marketing"
+        accent="in Sri Lanka"
+        description="Social media management, Facebook and Instagram ads, and content that brings you real customers. We run it, you focus on your business."
       >
         <PlatformStrip />
       </PageHero>
@@ -101,9 +169,10 @@ export default function SocialMediaPage() {
         <div className="container-x">
           <SectionHeading
             index="01"
-            eyebrow="Services"
-            lead="Everything Your"
-            accent="Socials Need"
+            eyebrow="Social media"
+            lead="Social Media"
+            accent="Management"
+            description="Everything your social media needs, from content to reporting."
             className="mb-14 md:mb-16"
           />
           <BentoGrid count={services.length}>
@@ -122,12 +191,23 @@ export default function SocialMediaPage() {
         </div>
       </section>
 
+      <FeatureGrid
+        index="02"
+        eyebrow="Ads & strategy"
+        lead="Advertising &"
+        accent="Strategy"
+        description="Reach new customers with paid campaigns, backed by a clear plan and honest reporting."
+        items={marketing}
+        soft
+        id="advertising"
+      />
+
       {/* Packages */}
-      <section id="packages" className="relative scroll-mt-24 overflow-hidden border-y border-line bg-bg-soft py-24 md:py-32">
+      <section id="packages" className="relative scroll-mt-24 overflow-hidden py-24 md:py-32">
         <EmblemWatermark className="-right-24 -top-10" size="h-[26rem]" />
         <div className="container-x relative">
           <SectionHeading
-            index="02"
+            index="03"
             eyebrow="Packages"
             lead="Pricing"
             accent="Packages"
@@ -162,7 +242,13 @@ export default function SocialMediaPage() {
         </div>
       </section>
 
-      <CaseStudies index="03" />
+      <CaseStudies index="04" className="border-y border-line bg-bg-soft py-24 md:py-32" />
+
+      <ProcessSection index="05" lead="How We Run" accent="Campaigns" steps={steps} />
+
+      <FAQSection index="06" faqs={faqs} />
+
+      <RelatedServices current="marketing" />
 
       <CTASection
         lead="Ready to Grow Your"

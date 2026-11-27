@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Button from "./Button";
 import { cn } from "@/lib/utils";
+import { SERVICES } from "@/lib/services";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -15,9 +16,6 @@ interface MobileMenuProps {
 
 const MENU_ITEMS = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Websites" },
-  { href: "/ai-solutions", label: "AI Solutions" },
-  { href: "/social-media-management", label: "Social Media" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -88,6 +86,33 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 );
               })}
             </ul>
+
+            {/* Services: compact two-column group */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
+              className="mt-8"
+            >
+              <p className="eyebrow mb-3">Services</p>
+              <ul className="grid grid-cols-2 gap-2">
+                {SERVICES.map((sv) => (
+                  <li key={sv.key}>
+                    <Link
+                      href={sv.path}
+                      onClick={onClose}
+                      className={cn(
+                        "block rounded-xl border px-3 py-2.5 text-sm transition-colors",
+                        pathname === sv.path ? "border-transparent bg-accent-soft text-fg" : "border-line text-muted hover:text-fg"
+                      )}
+                    >
+                      {sv.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </nav>
 
           <motion.div

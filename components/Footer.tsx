@@ -5,14 +5,14 @@ import Logo from "./Logo";
 import Slogan from "./Slogan";
 import { CookieSettingsLink } from "./CookieBanner";
 import { TRACKING_ENABLED } from "@/lib/tracking";
+import { getPublishedPosts } from "@/lib/blog";
+import { SERVICES } from "@/lib/services";
 import { Reveal } from "./motion/Reveal";
 import EmblemWatermark from "@/components/ui/EmblemWatermark";
 
 const LINKS = {
   services: [
-    { name: "Websites", href: "/services" },
-    { name: "AI Solutions", href: "/ai-solutions" },
-    { name: "Social Media", href: "/social-media-management" },
+    ...SERVICES.map((sv) => ({ name: sv.name, href: sv.path })),
     { name: "Network Infrastructure", href: "/#network-infrastructure" },
   ],
   company: [
@@ -59,6 +59,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const hasBlog = getPublishedPosts().length > 0;
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-bg-soft">
@@ -136,6 +137,11 @@ export default function Footer() {
                 <FooterLink href={l.href}>{l.name}</FooterLink>
               </li>
             ))}
+            {hasBlog && (
+              <li>
+                <FooterLink href="/blog">Blog</FooterLink>
+              </li>
+            )}
           </Column>
 
           <Column title="Legal">

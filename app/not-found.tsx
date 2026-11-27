@@ -9,9 +9,10 @@ export const metadata: Metadata = {
 };
 
 const LINKS = [
-  { href: "/services", label: "Website Development" },
-  { href: "/ai-solutions", label: "AI Solutions" },
-  { href: "/social-media-management", label: "Social Media Management" },
+  { href: "/website-development-sri-lanka", label: "Website Development" },
+  { href: "/digital-marketing-sri-lanka", label: "Digital Marketing" },
+  { href: "/seo-services-sri-lanka", label: "SEO Services" },
+  { href: "/ai-automation-services", label: "AI Automation" },
   { href: "/projects", label: "Our Projects" },
   { href: "/contact", label: "Contact Us" },
 ];

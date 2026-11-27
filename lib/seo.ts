@@ -22,9 +22,11 @@ export const SOCIAL_PROFILES = [
 
 export type PageKey =
   | "home"
-  | "services"
+  | "web"
+  | "marketing"
+  | "seo"
   | "ai"
-  | "social"
+  | "maintenance"
   | "projects"
   | "about"
   | "contact"
@@ -54,35 +56,51 @@ export const PAGES: Record<PageKey, PageSeo> = {
     name: "Home",
     lastModified: "2026-11-27",
   },
-  services: {
-    path: "/services",
-    title: "Website Development Sri Lanka | Business, E-Commerce & Landing Pages",
+  web: {
+    path: "/website-development-sri-lanka",
+    title: "Website Development Sri Lanka | Business, E-Commerce & Web Apps",
     description:
-      "Custom website development in Sri Lanka: landing pages, business websites, e-commerce stores and portfolios. Fast, mobile-friendly and built to bring you customers.",
+      "Website development in Sri Lanka: business websites, e-commerce stores, custom web applications and redesigns, built with Next.js to be fast, mobile-friendly and ready for Google.",
     name: "Website Development",
-    lastModified: "2026-11-27",
+    lastModified: "2026-11-28",
+  },
+  marketing: {
+    path: "/digital-marketing-sri-lanka",
+    title: "Digital Marketing Agency Sri Lanka | Social Media & Ads",
+    description:
+      "Digital marketing in Sri Lanka: social media management, Facebook and Instagram advertising, content marketing and campaign management that bring you real customers.",
+    name: "Digital Marketing",
+    lastModified: "2026-11-28",
+  },
+  seo: {
+    path: "/seo-services-sri-lanka",
+    title: "SEO Services Sri Lanka | Technical, On-Page & Local SEO",
+    description:
+      "SEO services in Sri Lanka: keyword research, technical and on-page SEO, local SEO, website audits and monthly SEO to help customers find you on Google.",
+    name: "SEO Services",
+    lastModified: "2026-11-28",
   },
   ai: {
-    path: "/ai-solutions",
-    title: "AI Chatbots & Workflow Automation Services",
+    path: "/ai-automation-services",
+    title: "AI Automation Services | AI Chatbots & Workflow Automation",
     description:
-      "AI chatbots that answer your website visitors 24/7 and workflow automations that take repetitive work off your team. Built and trained for your business.",
-    name: "AI Solutions",
-    lastModified: "2026-11-27",
+      "AI automation for businesses: AI chatbot development, workflow automation, AI integrations and custom AI solutions that save your team time.",
+    name: "AI Automation",
+    lastModified: "2026-11-28",
   },
-  social: {
-    path: "/social-media-management",
-    title: "Social Media Management & Digital Marketing Sri Lanka",
+  maintenance: {
+    path: "/website-maintenance",
+    title: "Website Maintenance Services | Updates, Security & Backups",
     description:
-      "Social media management in Sri Lanka: content creation, paid ads on Meta, Google and TikTok, design and monthly growth reports. See our packages.",
-    name: "Social Media Management",
-    lastModified: "2026-11-27",
+      "Monthly website maintenance: security updates, backups, performance optimization, bug fixing and monitoring, so your website stays fast, safe and working.",
+    name: "Website Maintenance",
+    lastModified: "2026-11-28",
   },
   projects: {
     path: "/projects",
-    title: "Our Work | Website & Software Projects",
+    title: "Our Work | Website Projects & Case Studies",
     description:
-      "Websites and platforms built by Synapse Digital, including landing pages, business websites and our own analytics SaaS. See the live projects.",
+      "Case studies of websites built by Synapse Digital for businesses in Sri Lanka, from an HVAC manufacturer to a fire safety company, plus our own analytics platform.",
     name: "Projects",
     lastModified: "2026-11-27",
   },
@@ -107,7 +125,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     title: "Privacy Policy",
     description: "How Synapse Digital collects, uses and protects your personal information.",
     name: "Privacy Policy",
-    lastModified: "2026-11-26",
+    lastModified: "2026-11-27",
   },
   terms: {
     path: "/terms",
@@ -127,6 +145,40 @@ export const PAGES: Record<PageKey, PageSeo> = {
 
 // Matches the canonical Next.js emits (no trailing slash on the home page)
 export const absoluteUrl = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+
+/** Metadata for any page (used by dynamic routes such as case studies and blog posts). */
+export function buildMetadata(opts: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+  image?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+}): Metadata {
+  const url = absoluteUrl(opts.path);
+  const image = opts.image ?? "/og-image.png";
+  const socialTitle = `${opts.title} | ${SITE_NAME}`;
+  return {
+    title: opts.title,
+    description: opts.description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: opts.type ?? "website",
+      locale: "en_US",
+      url,
+      siteName: SITE_NAME,
+      title: socialTitle,
+      description: opts.description,
+      images: [{ url: image, alt: opts.title }],
+      ...(opts.type === "article"
+        ? { publishedTime: opts.publishedTime, modifiedTime: opts.modifiedTime, authors: opts.authors }
+        : {}),
+    },
+    twitter: { card: "summary_large_image", title: socialTitle, description: opts.description, images: [image] },
+  };
+}
 
 /** Per-page metadata: unique title/description, self-referencing canonical, matching OG/Twitter. */
 export function pageMetadata(key: PageKey): Metadata {
@@ -209,6 +261,19 @@ export function breadcrumbSchema(key: PageKey) {
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: p.name, item: absoluteUrl(p.path) },
     ],
+  };
+}
+
+/** Breadcrumbs for nested pages, e.g. [{name:"Projects", path:"/projects"}, {name:"X", path:"/projects/x"}]. */
+export function breadcrumbTrail(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...items].map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: absoluteUrl(it.path),
+    })),
   };
 }
 

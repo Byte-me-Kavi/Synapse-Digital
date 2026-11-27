@@ -1,6 +1,6 @@
 "use client";
 
-import { Lightbulb, Rocket, Wrench } from "lucide-react";
+import { Blocks, Lightbulb, Plug, Rocket, Workflow, Wrench } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import CTASection from "@/components/ui/CTASection";
@@ -8,6 +8,9 @@ import EmblemWatermark from "@/components/ui/EmblemWatermark";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { BentoCard, BentoGrid } from "@/components/bento/Bento";
 import { AutomationVisual, ChatbotVisual } from "@/components/bento/visuals";
+import FeatureGrid from "@/components/services/FeatureGrid";
+import FAQSection, { type FAQ } from "@/components/services/FAQSection";
+import RelatedServices from "@/components/services/RelatedServices";
 
 const solutions = [
   {
@@ -32,11 +35,52 @@ const steps = [
   { icon: Rocket, title: "Improve", text: "We track results and keep tuning it as you grow." },
 ];
 
+const moreAI = [
+  {
+    icon: Plug,
+    title: "AI Integrations",
+    description: "Add AI to the tools you already use, such as your website, email, spreadsheets or CRM, so it works where your team works.",
+  },
+  {
+    icon: Workflow,
+    title: "Business Process Automation",
+    description: "Hand repetitive steps like data entry, sorting enquiries and sending updates to automations that run on their own.",
+  },
+  {
+    icon: Blocks,
+    title: "Custom AI Solutions",
+    description: "When off-the-shelf tools don't fit, we design an AI solution around your data and the way your business works.",
+  },
+];
+
+const faqs: FAQ[] = [
+  {
+    q: "What can an AI chatbot do on my website?",
+    a: "It can answer common questions about your services, prices and policies, capture leads, and book calls, day and night, and hand over to your team when a person is needed.",
+  },
+  {
+    q: "Will the chatbot give wrong answers?",
+    a: "We train it only on information you approve and set it up to say when it isn't sure and pass the conversation to your team, rather than guess.",
+  },
+  {
+    q: "What kind of work can be automated?",
+    a: "Repetitive, rule-based tasks are the best fit: replying to and sorting enquiries, moving data between forms, spreadsheets and your CRM, follow-up emails, and reports.",
+  },
+  {
+    q: "Do I need to change the software I already use?",
+    a: "Usually not. We connect AI and automations to the tools you already have wherever possible.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Book a free consultation. We'll look at where your team spends the most time and suggest what's worth automating first.",
+  },
+];
+
 export default function AIClient() {
   return (
     <>
       <PageHero
-        eyebrow="AI Solutions"
+        eyebrow="AI Automation Services"
         lead="AI Is The New"
         accent="Electricity."
         description={
@@ -58,7 +102,7 @@ export default function AIClient() {
 
       <section className="py-24 md:py-32">
         <div className="container-x">
-          <SectionHeading index="01" eyebrow="What we build" lead="Two Ways AI" accent="Saves You Time" className="mb-14 md:mb-16" />
+          <SectionHeading index="01" eyebrow="What we build" lead="AI Chatbots &" accent="Automation" className="mb-14 md:mb-16" />
           <BentoGrid count={solutions.length}>
             {solutions.map((s, i) => (
               <BentoCard
@@ -75,10 +119,19 @@ export default function AIClient() {
         </div>
       </section>
 
+      <FeatureGrid
+        index="02"
+        eyebrow="More AI"
+        lead="AI Integrations &"
+        accent="Custom Solutions"
+        description="Beyond chatbots, we connect AI to the tools you already use and build around your specific processes."
+        items={moreAI}
+      />
+
       <section className="relative overflow-hidden border-y border-line bg-bg-soft py-24 md:py-32">
         <EmblemWatermark className="-right-24 -top-10" size="h-[26rem]" />
         <div className="container-x relative">
-          <SectionHeading index="02" eyebrow="Process" lead="How It" accent="Works" className="mb-14 md:mb-16" />
+          <SectionHeading index="03" eyebrow="Process" lead="How It" accent="Works" className="mb-14 md:mb-16" />
           <Stagger className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3">
             {steps.map(({ icon: Icon, title, text }, i) => (
               <StaggerItem key={title} className="bg-bg p-8 md:p-10">
@@ -95,6 +148,10 @@ export default function AIClient() {
           </Stagger>
         </div>
       </section>
+
+      <FAQSection index="04" faqs={faqs} />
+
+      <RelatedServices current="ai" />
 
       <CTASection
         lead="Ready to Put"

@@ -3,7 +3,7 @@
 import LegalShell, { LegalSection } from "@/components/legal/LegalShell";
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = "December 24, 2024";
+  const lastUpdated = "November 27, 2026";
 
   return (
     <LegalShell
@@ -35,24 +35,43 @@ export default function PrivacyPolicyPage() {
             <li>Process your custom quote requests</li>
             <li>Communicate with you about projects and services</li>
             <li>Send you updates, invoices, and project-related information</li>
-            <li>Analyze and improve our website using Navlens Analytics</li>
+            <li>Understand how our website is used, so we can improve it (see Website Analytics below)</li>
             <li>Comply with legal obligations</li>
           </ul>
         </LegalSection>
 
         <LegalSection>
-          <h2>3. Navlens Analytics</h2>
+          <h2>3. Website Analytics</h2>
           <p>
-            We use Navlens, our proprietary analytics platform, to understand how visitors interact with our website. Navlens collects:
+            We use Google Analytics to understand how visitors use our website. Where you have allowed analytics
+            cookies, Google Analytics collects:
           </p>
           <ul className="bullets mt-4">
-            <li>Session recordings and heatmaps</li>
-            <li>Page views and navigation patterns</li>
-            <li>Device and browser information</li>
-            <li>IP addresses (anonymized)</li>
+            <li>Pages you visit and how long you stay</li>
+            <li>How you arrived at our website (for example, from a search engine or social media)</li>
+            <li>Device, browser and approximate location (country or city level)</li>
+            <li>
+              Actions such as clicking our WhatsApp, email or phone links and successfully sending the contact form
+              (we do not send the contents of your message to Google Analytics)
+            </li>
           </ul>
           <p>
-            All data collected is anonymized and used solely to improve user experience. We do not sell or share this data with third parties.
+            Google processes this data as our service provider. You can read how Google uses data at{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+              policies.google.com
+            </a>
+            , and you can opt out of Google Analytics on all websites with the{" "}
+            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+              Google Analytics opt-out browser add-on
+            </a>
+            . Analytics data is kept only for the retention period set in our Google Analytics account and is used
+            solely to improve our website and services. We do not use advertising cookies.
+          </p>
+          <p>
+            We may also use Navlens, our own analytics platform, to understand how visitors interact with our website.
+            Where it is enabled, Navlens may collect session recordings and heatmaps, page views and navigation
+            patterns, device and browser information, and anonymized IP addresses. This data is used solely to improve
+            the user experience, and we do not sell or share it with third parties.
           </p>
         </LegalSection>
 
@@ -66,7 +85,10 @@ export default function PrivacyPolicyPage() {
         <LegalSection>
           <h2>5. Third-Party Services</h2>
           <p>
-            We may use third-party service providers to process payments, send emails, or provide other services. These providers have access to your information only to perform specific tasks on our behalf and are obligated to protect your information.
+            We use trusted third-party service providers to run our website and business, including Vercel (website
+            hosting), Google (Google Analytics, and email, which receives the messages you send
+            through our contact form), and payment providers for invoices. These providers have access to your
+            information only to perform specific tasks on our behalf and are obligated to protect your information.
           </p>
         </LegalSection>
 
@@ -87,7 +109,24 @@ export default function PrivacyPolicyPage() {
         <LegalSection>
           <h2>7. Cookies</h2>
           <p>
-            We use cookies and similar tracking technologies to improve your browsing experience, analyze site traffic, and understand where our visitors are coming from. You can control cookies through your browser settings.
+            When you first visit our website, a banner asks whether you accept analytics cookies. You can choose{" "}
+            <strong>Accept</strong> or <strong>Decline</strong>, and change your choice at any time using the{" "}
+            <strong>Cookie settings</strong> link at the bottom of every page. Visitors in the United Kingdom and the
+            European Economic Area have analytics cookies switched off unless they accept them.
+          </p>
+          <p>We use:</p>
+          <ul className="bullets mt-4">
+            <li>
+              <strong>Analytics cookies</strong> (Google Analytics, such as <code>_ga</code> and <code>_ga_*</code>), only
+              where you have allowed them, to measure how our website is used
+            </li>
+            <li>
+              <strong>Your browser&apos;s local storage</strong> to remember your cookie choice and your light or dark theme
+              preference. This stays on your device and is not used to track you.
+            </li>
+          </ul>
+          <p>
+            We do not use advertising cookies. You can also block or delete cookies through your browser settings.
           </p>
         </LegalSection>
 

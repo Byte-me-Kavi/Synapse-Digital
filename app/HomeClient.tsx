@@ -22,7 +22,7 @@ const services: MorphService[] = [
     title: "Website Development",
     description: "Fast, mobile-friendly websites that turn visitors into customers.",
     included: ["Landing pages, business sites & online stores", "Built for speed, mobile and Google", "Ready in 4-6 weeks"],
-    href: "/services",
+    href: "/website-development-sri-lanka",
     cta: "See website options",
   },
   {
@@ -30,21 +30,21 @@ const services: MorphService[] = [
     title: "Social Media Management",
     description: "We create, post and advertise your content so you grow followers and sales.",
     included: ["Posts, reels & videos", "Paid ads on Meta, Google & TikTok", "Monthly growth reports"],
-    href: "/social-media-management",
+    href: "/digital-marketing-sri-lanka",
   },
   {
     id: "seo-traffic-growth",
     title: "SEO & Traffic Growth",
     description: "Show up on Google when customers search for what you sell.",
     included: ["Keyword research", "On-page & technical SEO", "Analytics & Search Console setup"],
-    href: "/services#care",
+    href: "/seo-services-sri-lanka",
   },
   {
     id: "ai-solutions",
     title: "AI Solutions",
     description: "Chatbots that answer your customers 24/7 and automations that save your team hours.",
     included: ["AI chatbot for your website", "Workflow automation between your tools", "Trained on your business"],
-    href: "/ai-solutions",
+    href: "/ai-automation-services",
   },
   {
     id: "network-infrastructure",
