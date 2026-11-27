@@ -4,7 +4,7 @@ import "./globals.css";
 import JsonLd from "@/components/seo/JsonLd";
 import Analytics, { GtmNoScript } from "@/components/seo/Analytics";
 import CookieBanner from "@/components/CookieBanner";
-import { SITE_URL, graph, organizationSchema } from "@/lib/seo";
+import { PAGES, SITE_URL, TITLE_BRAND, graph, organizationSchema } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactDock from "@/components/ContactDock";
@@ -43,8 +43,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Synapse Digital | Web Development & Digital Marketing Agency Sri Lanka",
-    template: "%s | Synapse Digital",
+    default: PAGES.home.title,
+    template: `%s | ${TITLE_BRAND}`,
   },
   description:
     "Synapse Digital helps businesses grow with professional website development, SEO, digital marketing, AI automation and website maintenance services in Sri Lanka and worldwide.",
@@ -77,8 +77,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Synapse Digital",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Synapse Digital" }],
+    siteName: TITLE_BRAND,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: TITLE_BRAND }],
   },
   twitter: {
     card: "summary_large_image",

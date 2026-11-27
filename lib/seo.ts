@@ -10,6 +10,8 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.synapsedigital.dev";
 export const SITE_NAME = "Synapse Digital";
 export const LEGAL_NAME = "Synapse Digital (Pvt) Ltd";
+/** Brand shown in page titles and social cards (legal name builds trust in search results). */
+export const TITLE_BRAND = LEGAL_NAME;
 export const CONTACT_EMAIL = "synapsedigitaldev@gmail.com";
 export const CONTACT_PHONE = "+94702735724";
 export const WHATSAPP_URL = "https://wa.me/94702735724";
@@ -49,7 +51,7 @@ interface PageSeo {
 export const PAGES: Record<PageKey, PageSeo> = {
   home: {
     path: "/",
-    title: "Synapse Digital | Web Development & Digital Marketing Agency Sri Lanka",
+    title: "Synapse Digital (Pvt) Ltd | Web Development & Digital Marketing Sri Lanka",
     absoluteTitle: true,
     description:
       "Synapse Digital helps businesses grow with professional website development, SEO, digital marketing, AI automation and website maintenance services in Sri Lanka and worldwide.",
@@ -159,7 +161,7 @@ export function buildMetadata(opts: {
 }): Metadata {
   const url = absoluteUrl(opts.path);
   const image = opts.image ?? "/og-image.png";
-  const socialTitle = `${opts.title} | ${SITE_NAME}`;
+  const socialTitle = `${opts.title} | ${TITLE_BRAND}`;
   return {
     title: opts.title,
     description: opts.description,
@@ -168,7 +170,7 @@ export function buildMetadata(opts: {
       type: opts.type ?? "website",
       locale: "en_US",
       url,
-      siteName: SITE_NAME,
+      siteName: TITLE_BRAND,
       title: socialTitle,
       description: opts.description,
       images: [{ url: image, alt: opts.title }],
@@ -184,7 +186,7 @@ export function buildMetadata(opts: {
 export function pageMetadata(key: PageKey): Metadata {
   const p = PAGES[key];
   const url = absoluteUrl(p.path);
-  const socialTitle = p.absoluteTitle ? p.title : `${p.title} | ${SITE_NAME}`;
+  const socialTitle = p.absoluteTitle ? p.title : `${p.title} | ${TITLE_BRAND}`;
   return {
     title: p.absoluteTitle ? { absolute: p.title } : p.title,
     description: p.description,
@@ -193,10 +195,10 @@ export function pageMetadata(key: PageKey): Metadata {
       type: "website",
       locale: "en_US",
       url,
-      siteName: SITE_NAME,
+      siteName: TITLE_BRAND,
       title: socialTitle,
       description: p.description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: TITLE_BRAND }],
     },
     twitter: {
       card: "summary_large_image",
@@ -246,8 +248,8 @@ export function websiteSchema() {
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    name: SITE_NAME,
-    alternateName: LEGAL_NAME,
+    name: LEGAL_NAME,
+    alternateName: SITE_NAME,
     url: SITE_URL,
     publisher: { "@id": ORG_ID },
   };
