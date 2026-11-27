@@ -17,6 +17,25 @@ function field(body: Record<string, unknown>, key: string, max: number): string 
     return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
+/**
+ * Best-effort rate limit: 5 messages per visitor per 10 minutes. In-memory, so
+ * it resets when the serverless instance recycles — enough to stop casual floods.
+ */
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const hits = new Map<string, number[]>();
+function rateLimited(ip: string): boolean {
+    const now = Date.now();
+    const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+    recent.push(now);
+    hits.set(ip, recent);
+    if (hits.size > 5000) hits.clear(); // keep memory bounded
+    return recent.length > RATE_LIMIT;
+}
+
+/** Humans take a few seconds to fill the form; bots submit instantly. */
+const MIN_FILL_MS = 3000;
+
 const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
 
 export async function POST(req: Request) {
@@ -27,6 +46,19 @@ export async function POST(req: Request) {
             body = parsed && typeof parsed === 'object' ? parsed : {};
         } catch {
             return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+        }
+
+        const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+        if (rateLimited(ip)) {
+            return NextResponse.json({ error: 'Too many messages. Please try again later.' }, { status: 429 });
+        }
+
+        // Spam traps: honeypot filled, or submitted faster than a person could type.
+        // Reply OK so bots don't learn they were caught, but send nothing.
+        const honeypot = typeof body.website === 'string' && body.website.trim() !== '';
+        const elapsed = typeof body.elapsedMs === 'number' ? body.elapsedMs : 0;
+        if (honeypot || elapsed < MIN_FILL_MS) {
+            return NextResponse.json({ message: 'Email sent successfully' }, { status: 200 });
         }
 
         // Same rules as the form, enforced server-side

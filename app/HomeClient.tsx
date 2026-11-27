@@ -7,7 +7,6 @@ import Button from "@/components/Button";
 import ClientMarquee from "@/components/ClientMarquee";
 import ServicesMorph, { type MorphService } from "@/components/home/ServicesMorph";
 import TechStackGrid from "@/components/TechStackGrid";
-import TextRotator from "@/components/TextRotator";
 import Aurora from "@/components/ui/Aurora";
 import CTASection from "@/components/ui/CTASection";
 import { EASE_OUT_EXPO, Magnetic, RevealText } from "@/components/motion/Reveal";
@@ -109,27 +108,23 @@ function Hero() {
           >
             <Slogan />
           </motion.p>
-          <h1 className="text-[clamp(3.5rem,13vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.055em] text-fg lg:text-[clamp(5rem,7.4vw,8.5rem)]">
+          {/* Brand display (the descriptive H1 follows) */}
+          <p className="text-[clamp(3.5rem,13vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.055em] text-fg lg:text-[clamp(5rem,7.4vw,8.5rem)]">
             <RevealText text="Synapse" immediate delay={d + 0.05} />
             <br />
             <RevealText text="Digital" immediate delay={d + 0.15} />
-          </h1>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 1, delay: d + 0.5, ease: EASE_OUT_EXPO }}
-            className="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl lg:mt-10 lg:text-2xl lg:leading-snug"
+          {/* Primary H1: visible from the first frame (no opacity fade) so it can be the LCP element */}
+          <motion.h1
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 1, delay: d + 0.3, ease: EASE_OUT_EXPO }}
+            className="mt-8 max-w-xl text-xl font-normal leading-snug tracking-[-0.01em] text-muted md:text-2xl lg:mt-10 lg:text-[1.75rem] lg:leading-snug"
           >
-            <TextRotator
-              startDelay={(d + 1.2) * 1000}
-              texts={[
-                "We Build Websites, Run Your Social Media & Drive Traffic Through SEO",
-                "Get More Customers Online - Fast Results",
-                "Professional Web Design + Marketing That Actually Works",
-              ]}
-            />
-          </motion.div>
+            Grow Your Business with <span className="text-fg">Web Development</span> &amp;{" "}
+            <span className="text-fg">Digital Marketing</span>
+          </motion.h1>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}

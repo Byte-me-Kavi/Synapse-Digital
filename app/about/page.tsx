@@ -1,12 +1,18 @@
-import { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { graph, pageMetadata, breadcrumbSchema } from "@/lib/seo";
 import AboutClient from "./AboutClient";
 
-export const metadata: Metadata = {
-  title: "About Us | The Agency With Fair Custom Pricing",
-  description:
-    "Learn about Synapse Digital, the agency committed to transparent, low cost web solutions and best price guarantees for Sri Lankan businesses.",
-};
+export const metadata = pageMetadata("about");
 
-export default function AboutPage() {
-  return <AboutClient />;
+export default function Page() {
+  return (
+    <>
+      <JsonLd
+        data={graph(
+        breadcrumbSchema("about")
+        )}
+      />
+      <AboutClient />
+    </>
+  );
 }

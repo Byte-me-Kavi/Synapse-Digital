@@ -1,27 +1,14 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { PAGES, absoluteUrl } from "@/lib/seo";
 
+/**
+ * Canonical, indexable pages only. `lastModified` is the real date of each
+ * page's last content change (kept in lib/seo.ts) — Google uses lastmod only
+ * when it is accurate, and ignores priority/changefreq.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://synapsedigital.dev';
-
-    // Core pages
-    const routes = [
-        '',
-
-        '/projects',
-        '/services',
-        '/ai-solutions',
-        '/social-media-management', // High priority service
-        '/contact',
-        '/about',
-        '/privacy',
-        '/terms',
-        '/refund-policy',
-    ];
-
-    return routes.map((route) => ({
-        url: `${baseUrl}${route}`,
-        lastModified: new Date(),
-        changeFrequency: route === '' ? 'daily' : 'weekly',
-        priority: route === '' ? 1 : 0.8,
-    }));
+  return Object.values(PAGES).map((p) => ({
+    url: absoluteUrl(p.path),
+    lastModified: new Date(`${p.lastModified}T00:00:00Z`),
+  }));
 }

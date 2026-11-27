@@ -1,12 +1,18 @@
-import { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { graph, pageMetadata, websiteSchema } from "@/lib/seo";
 import HomeClient from "./HomeClient";
 
-export const metadata: Metadata = {
-  title: "Synapse Digital | Best Web Development & Marketing Agency Sri Lanka",
-  description:
-    "Get the best custom price for premium web development in Sri Lanka. We offer affordable, low-cost options for startups and fair custom pricing for enterprises. No hidden fees.",
-};
+export const metadata = pageMetadata("home");
 
-export default function Home() {
-  return <HomeClient />;
+export default function Page() {
+  return (
+    <>
+      <JsonLd
+        data={graph(
+        websiteSchema()
+        )}
+      />
+      <HomeClient />
+    </>
+  );
 }

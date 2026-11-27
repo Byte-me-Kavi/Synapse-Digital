@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import JsonLd from "@/components/JsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import Analytics from "@/components/seo/Analytics";
+import { SITE_URL, graph, organizationSchema } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactDock from "@/components/ContactDock";
@@ -38,13 +40,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://synapsedigital.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Synapse Digital | Web Design & Marketing Agency Sri Lanka",
+    default: "Synapse Digital | Web Development & Digital Marketing Agency Sri Lanka",
     template: "%s | Synapse Digital",
   },
   description:
-    "Premium web design, AI solutions, SEO and social media marketing agency in Colombo. Websites, AI chatbots, workflow automation and business networks.",
+    "Synapse Digital helps businesses grow with professional website development, SEO, digital marketing, AI automation and website maintenance services in Sri Lanka and worldwide.",
   keywords: [
     "Web Design Sri Lanka",
     "Digital Marketing Agency Colombo",
@@ -57,7 +59,7 @@ export const metadata: Metadata = {
     "Web Development Company",
     "Next.js Developers",
   ],
-  authors: [{ name: "Synapse Digital (Pvt) Ltd", url: "https://synapsedigital.dev" }],
+  authors: [{ name: "Synapse Digital (Pvt) Ltd", url: SITE_URL }],
   creator: "Synapse Digital (Pvt) Ltd",
   publisher: "Synapse Digital (Pvt) Ltd",
   robots: {
@@ -74,25 +76,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://synapsedigital.dev",
-    title: "Synapse Digital | Web Excellence & Growth",
-    description:
-      "Transform your business with premium web design, AI solutions and SEO. The leading digital agency in Sri Lanka.",
     siteName: "Synapse Digital",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Synapse Digital" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Synapse Digital | Web & Marketing",
-    description: "Premium web solutions and analytics for forward-thinking businesses.",
     images: ["/og-image.png"],
-    creator: "@synapsedigital",
   },
   // Favicon / app icons come from app/icon.png, app/apple-icon.png and app/favicon.ico
   category: "technology",
-  alternates: {
-    canonical: "https://synapsedigital.dev",
-  },
   // Geo-tags for Local SEO ranking
   other: {
     "geo.region": "LK-1", // Western Province
@@ -121,11 +113,12 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <IntroOverlay />
-          <JsonLd />
+          <JsonLd data={graph(organizationSchema())} />
           <Navbar />
           <main className="relative w-full flex-1">{children}</main>
           <Footer />
           <ContactDock />
+          <Analytics />
         </ThemeProvider>
 
         {/* <script

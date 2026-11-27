@@ -30,12 +30,12 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Button";
-import FAQSchema from "@/components/FAQSchema";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import EmblemWatermark from "@/components/ui/EmblemWatermark";
 import { Magnetic, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -205,6 +205,7 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const formStartedAt = useRef(Date.now());
 
   useEffect(() => {
     if (!isDropdownOpen) return;
@@ -238,46 +239,38 @@ export default function ContactClient() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (isSubmitting) return;
     setSubmitStatus("idle");
+    if (!validateForm()) return;
 
-    if (!validateForm()) {
+    setIsSubmitting(true);
+    // Honeypot: real visitors never see or fill this field
+    const honeypot = (new FormData(e.currentTarget).get("website") as string) ?? "";
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website: honeypot, elapsedMs: Date.now() - formStartedAt.current }),
+      });
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+
+      // Only a confirmed send counts as a lead
+      trackEvent("generate_lead", { lead_source: "contact_form", service: formData.service });
+      setSubmitStatus("success");
+      setFormData({ name: "", email: "", company: "", phone: "", service: "", message: "" });
+      formStartedAt.current = Date.now();
+      setTimeout(() => setSubmitStatus("idle"), 6000);
+    } catch (error) {
+      console.error("Contact form error:", error);
+      setSubmitStatus("error"); // keep what the visitor typed so they can retry
+    } finally {
       setIsSubmitting(false);
-      return;
     }
-
-    // Optimistically show success immediately
-    setSubmitStatus("success");
-    setIsSubmitting(false);
-
-    // Store data to send
-    const dataToSend = { ...formData };
-
-    // Reset form immediately
-    setFormData({
-      name: "",
-      email: "",
-      company: "",
-      phone: "",
-      service: "",
-      message: "",
-    });
-
-    // Send email in background
-    fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(dataToSend),
-    }).catch((error) => {
-      console.error("Error submitting form in background:", error);
-    });
-
-    setTimeout(() => setSubmitStatus("idle"), 5000);
   };
+
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -291,7 +284,6 @@ export default function ContactClient() {
 
   return (
     <>
-      <FAQSchema />
 
       <PageHero
         eyebrow="Contact"
@@ -372,6 +364,11 @@ export default function ContactClient() {
           <Reveal y={32}>
             <div className="rounded-[2rem] border border-line bg-surface p-6 shadow-[var(--shadow-card)] sm:p-10">
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                {/* Honeypot for bots: hidden from people and assistive tech */}
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="website">Website</label>
+                  <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field id="name" label="Your Name *" error={errors.name}>
                     <input
@@ -658,20 +655,18 @@ function FAQList() {
                   </span>
                 </button>
               </h3>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={`faq-${i}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.5, ease: EASE }}
-                    className="overflow-hidden"
-                  >
-                    <p className="max-w-2xl pb-7 leading-relaxed text-muted">{f.a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Always rendered (crawlable); collapsed answers just have zero height */}
+              <motion.div
+                id={`faq-${i}`}
+                role="region"
+                aria-hidden={!isOpen}
+                initial={false}
+                animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                transition={{ duration: 0.5, ease: EASE }}
+                className="overflow-hidden"
+              >
+                <p className="max-w-2xl pb-7 leading-relaxed text-muted">{f.a}</p>
+              </motion.div>
             </div>
           </StaggerItem>
         );

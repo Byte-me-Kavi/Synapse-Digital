@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { SiFacebook, SiGithub, SiLinkedin, SiTiktok, SiX } from "react-icons/si";
+import { SiFacebook, SiTiktok, SiWhatsapp } from "react-icons/si";
 import Logo from "./Logo";
 import Slogan from "./Slogan";
 import { Reveal } from "./motion/Reveal";
@@ -28,9 +28,7 @@ const LINKS = {
 const SOCIALS = [
   { icon: SiFacebook, href: "https://www.facebook.com/profile.php?id=61585913559432", label: "Facebook" },
   { icon: SiTiktok, href: "https://www.tiktok.com/@synapse_digital_dev", label: "TikTok" },
-  { icon: SiGithub, href: "#", label: "GitHub" },
-  { icon: SiLinkedin, href: "#", label: "LinkedIn" },
-  { icon: SiX, href: "#", label: "Twitter" },
+  { icon: SiWhatsapp, href: "https://wa.me/94702735724", label: "WhatsApp" },
   { icon: Mail, href: "mailto:synapsedigitaldev@gmail.com", label: "Email" },
 ];
 

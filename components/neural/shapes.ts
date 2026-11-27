@@ -1,4 +1,4 @@
-import { drawnShape, imageShape, type ShapeSource } from "./engine";
+import { drawnShape, imageShape, type ShapeSource } from "./sampling";
 
 /** The Synapse Digital emblem */
 export const LOGO_SHAPES: ShapeSource[] = [imageShape("/brand/emblem-white.png")];

@@ -100,24 +100,35 @@ export function RevealText({
     hidden: {},
     show: { transition: { staggerChildren: stagger, delayChildren: delay } },
   };
-  const child: Variants = {
-    hidden: { y: "150%" },
-    show: { y: "0%", transition: { duration: 1, ease: EASE_OUT_EXPO } },
-  };
+  // Above the fold (immediate): words stay visible from the first frame and
+  // only settle into place, so the headline paints right away (good for LCP).
+  // On scroll: words rise out of a mask.
+  const child: Variants = immediate
+    ? {
+        hidden: { y: "0.22em" },
+        show: { y: "0em", transition: { duration: 1.1, ease: EASE_OUT_EXPO } },
+      }
+    : {
+        hidden: { y: "150%" },
+        show: { y: "0%", transition: { duration: 1, ease: EASE_OUT_EXPO } },
+      };
 
   const trigger = immediate
     ? { initial: "hidden", animate: "show" }
     : { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.5 } };
 
+  // The visible words are the real text (no hidden duplicate), so crawlers and
+  // screen readers read the heading exactly once.
   return (
     <motion.span className={cn("inline", className)} variants={parent} {...trigger}>
-      <span className="sr-only">{text}</span>
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} aria-hidden className="inline-block overflow-hidden pb-[0.3em] -mb-[0.3em] pl-[0.04em] -ml-[0.04em] align-bottom">
-          <motion.span variants={child} className={cn("inline-block pr-[0.06em]", wordClassName)}>
-            {word}
-          </motion.span>
-          {i < words.length - 1 ? " " : null}
+        <span key={`${word}-${i}`}>
+          <span className="inline-block overflow-hidden pb-[0.3em] -mb-[0.3em] pl-[0.04em] -ml-[0.04em] align-bottom">
+            <motion.span variants={child} className={cn("inline-block pr-[0.06em]", wordClassName)}>
+              {word}
+            </motion.span>
+          </span>
+          {i < words.length - 1 ? " " : null}
         </span>
       ))}
     </motion.span>

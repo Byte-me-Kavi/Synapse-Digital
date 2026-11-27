@@ -48,9 +48,10 @@ export default function PageHero({ eyebrow, lead, accent, trail, description, ch
 
         {description && (
           <motion.p
-            initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, delay: d + 0.45, ease: EASE_OUT_EXPO }}
+            // Visible from the first frame (no opacity fade) so it can count as LCP
+            initial={{ y: 14 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.9, delay: d + 0.3, ease: EASE_OUT_EXPO }}
             className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl"
           >
             {description}
