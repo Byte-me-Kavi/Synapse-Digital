@@ -16,6 +16,7 @@ export const NAV_LINKS = [
   { name: "Home", href: "/" },
   { name: "Services", href: "#services-menu" }, // dropdown (see SERVICES)
   { name: "Projects", href: "/projects" },
+  { name: "Blog", href: "/blog" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -149,7 +150,7 @@ export default function Navbar() {
                   </li>
                 );
               }
-              const active = pathname === link.href;
+              const active = link.href === "/" ? pathname === "/" : pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
                 <li key={link.href} className="relative">
                   <Link

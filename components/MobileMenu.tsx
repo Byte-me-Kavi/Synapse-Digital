@@ -17,6 +17,7 @@ interface MobileMenuProps {
 const MENU_ITEMS = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -56,7 +57,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           <nav className="container-x relative flex flex-1 flex-col justify-center pt-24">
             <ul className="space-y-1">
               {MENU_ITEMS.map((item, i) => {
-                const active = pathname === item.href;
+                const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
                   <li key={item.href} className="overflow-hidden">
                     <motion.div
