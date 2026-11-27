@@ -3,6 +3,8 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { SiFacebook, SiTiktok, SiWhatsapp } from "react-icons/si";
 import Logo from "./Logo";
 import Slogan from "./Slogan";
+import { CookieSettingsLink } from "./CookieBanner";
+import { TRACKING_ENABLED } from "@/lib/tracking";
 import { Reveal } from "./motion/Reveal";
 import EmblemWatermark from "@/components/ui/EmblemWatermark";
 
@@ -142,6 +144,11 @@ export default function Footer() {
                 <FooterLink href={l.href}>{l.name}</FooterLink>
               </li>
             ))}
+            {TRACKING_ENABLED && (
+              <li>
+                <CookieSettingsLink />
+              </li>
+            )}
           </Column>
         </div>
 

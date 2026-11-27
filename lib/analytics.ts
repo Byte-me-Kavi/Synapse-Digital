@@ -1,16 +1,23 @@
 /**
- * Thin wrapper over GA4's gtag. Safe to call anywhere: it does nothing when
- * Google Analytics isn't configured (NEXT_PUBLIC_GA_ID unset) or not loaded yet.
+ * Send a conversion event. With Google Tag Manager it is pushed to the
+ * dataLayer as { event, ...params } (use a GTM "Custom Event" trigger);
+ * with a direct GA4 install it goes through gtag. No-op if neither is loaded.
  */
-type GtagParams = Record<string, string | number | boolean | undefined>;
+type EventParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
   interface Window {
-    gtag?: (command: "event", name: string, params?: GtagParams) => void;
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    __sdTagMode?: "gtm" | "gtag";
   }
 }
 
-export function trackEvent(name: string, params?: GtagParams) {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
-  window.gtag("event", name, params);
+export function trackEvent(name: string, params?: EventParams) {
+  if (typeof window === "undefined") return;
+  if (window.__sdTagMode === "gtm" && Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({ event: name, ...params });
+  } else if (window.__sdTagMode === "gtag" && typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
 }

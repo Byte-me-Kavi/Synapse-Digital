@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/seo/JsonLd";
-import Analytics from "@/components/seo/Analytics";
+import Analytics, { GtmNoScript } from "@/components/seo/Analytics";
+import CookieBanner from "@/components/CookieBanner";
 import { SITE_URL, graph, organizationSchema } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -111,6 +112,7 @@ export default function RootLayout({
       <body
         className={`relative flex min-h-screen w-full flex-col overflow-x-hidden bg-bg text-fg antialiased`}
       >
+        <GtmNoScript />
         <ThemeProvider>
           <IntroOverlay />
           <JsonLd data={graph(organizationSchema())} />
@@ -119,6 +121,7 @@ export default function RootLayout({
           <Footer />
           <ContactDock />
           <Analytics />
+          <CookieBanner />
         </ThemeProvider>
 
         {/* <script
