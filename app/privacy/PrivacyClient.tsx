@@ -1,6 +1,7 @@
 "use client";
 
 import LegalShell, { LegalSection } from "@/components/legal/LegalShell";
+import { ADDRESS } from "@/lib/seo";
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = "November 27, 2026";
@@ -151,7 +152,7 @@ export default function PrivacyPolicyPage() {
             <p className="text-muted">
               Phone: <a href="tel:+94702735724" className="text-accent-text hover:underline">+94 70 273 5724</a>
             </p>
-            <p className="text-muted">Colombo, Sri Lanka</p>
+            <p className="text-muted">{ADDRESS.full}, Sri Lanka</p>
           </div>
         </LegalSection>
     </LegalShell>

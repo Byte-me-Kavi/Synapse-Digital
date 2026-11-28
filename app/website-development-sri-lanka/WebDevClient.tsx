@@ -131,10 +131,10 @@ export default function WebDevClient() {
   return (
     <>
       <PageHero
-        eyebrow="Website Development"
-        lead="Website Development"
+        eyebrow="Web Design & Development"
+        lead="Web Design & Development"
         accent="in Sri Lanka"
-        description="Business websites, online stores and custom web applications, built to be fast, mobile-friendly and ready for Google, for businesses in Sri Lanka and worldwide."
+        description="Business websites, online stores and custom web applications from our team in Colombo, built to be fast, mobile-friendly and ready for Google, for businesses in Sri Lanka and worldwide."
       />
 
       {/* Website types */}

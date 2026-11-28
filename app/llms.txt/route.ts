@@ -1,6 +1,6 @@
 import { CASE_STUDIES } from "@/lib/projects";
 import { SERVICES } from "@/lib/services";
-import { CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME, PAGES, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME, PAGES, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 /**
  * /llms.txt — a plain-text summary for AI assistants and LLM-based search
@@ -14,12 +14,11 @@ export function GET() {
 
 > ${PAGES.home.description}
 
-${SITE_NAME} (${LEGAL_NAME}) is a web development and digital marketing company based in Colombo, Sri Lanka, working with businesses in Sri Lanka and internationally.
+${SITE_NAME} (${LEGAL_NAME}) is a web development, digital marketing, AI and IT solutions company based at ${ADDRESS.full}, Sri Lanka, working with businesses in Sri Lanka and internationally.
 
 ## Services
 
 ${SERVICES.map((s) => `- [${s.name}](${SITE_URL}${s.path}): ${s.blurb}`).join("\n")}
-- [Network Infrastructure](${SITE_URL}/#network-infrastructure): Business Wi-Fi and network installation
 
 ## Case studies
 

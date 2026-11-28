@@ -157,9 +157,9 @@ export default function MarketingClient() {
     <>
       <PageHero
         eyebrow="Digital Marketing"
-        lead="Digital Marketing"
+        lead="Digital Marketing Agency"
         accent="in Sri Lanka"
-        description="Social media management, Facebook and Instagram ads, and content that brings you real customers. We run it, you focus on your business."
+        description="Social media management, Facebook, Instagram and TikTok ads, and content that brings you real customers, from our team in Colombo. We run it, you focus on your business."
       >
         <PlatformStrip />
       </PageHero>

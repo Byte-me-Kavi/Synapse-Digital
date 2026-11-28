@@ -7,14 +7,12 @@ import { CookieSettingsLink } from "./CookieBanner";
 import { TRACKING_ENABLED } from "@/lib/tracking";
 import { getPublishedPosts } from "@/lib/blog";
 import { SERVICES } from "@/lib/services";
+import { ADDRESS } from "@/lib/seo";
 import { Reveal } from "./motion/Reveal";
 import EmblemWatermark from "@/components/ui/EmblemWatermark";
 
 const LINKS = {
-  services: [
-    ...SERVICES.map((sv) => ({ name: sv.name, href: sv.path })),
-    { name: "Network Infrastructure", href: "/#network-infrastructure" },
-  ],
+  services: SERVICES.map((sv) => ({ name: sv.name, href: sv.path })),
   company: [
     { name: "About Us", href: "/about" },
     { name: "Our Work", href: "/projects" },
@@ -116,7 +114,11 @@ export default function Footer() {
                 +94 70 273 5724
               </a>
             </li>
-            <li className="text-[0.95rem] text-muted">Colombo, Sri Lanka</li>
+            <li>
+              <a href={ADDRESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline text-[0.95rem] text-muted hover:text-fg">
+                {ADDRESS.full}
+              </a>
+            </li>
             <li className="inline-flex items-center gap-2 text-[0.95rem] text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
               24/7 - All Days

@@ -12,6 +12,19 @@ export const SITE_NAME = "Synapse Digital";
 export const LEGAL_NAME = "Synapse Digital (Pvt) Ltd";
 /** Brand shown in page titles and social cards (legal name builds trust in search results). */
 export const TITLE_BRAND = LEGAL_NAME;
+/** Office address: used in the footer, contact page, legal pages and structured data. */
+export const ADDRESS = {
+  street: "UCSC Building Complex, 35 Reid Ave",
+  locality: "Colombo 7",
+  city: "Colombo",
+  country: "LK",
+  full: "UCSC Building Complex, 35 Reid Ave, Colombo 7",
+  mapsUrl: "https://maps.google.com/?q=UCSC+Building+Complex,+35+Reid+Avenue,+Colombo+7,+Sri+Lanka",
+} as const;
+
+/** Office coordinates (UCSC, Reid Ave, Colombo 7): used in geo meta tags and structured data. */
+export const GEO = { lat: 6.9022, lng: 79.8612 } as const;
+
 export const CONTACT_EMAIL = "synapsedigitaldev@gmail.com";
 export const CONTACT_PHONE = "+94702735724";
 export const WHATSAPP_URL = "https://wa.me/94702735724";
@@ -28,6 +41,7 @@ export type PageKey =
   | "marketing"
   | "seo"
   | "ai"
+  | "it"
   | "maintenance"
   | "projects"
   | "about"
@@ -51,50 +65,58 @@ interface PageSeo {
 export const PAGES: Record<PageKey, PageSeo> = {
   home: {
     path: "/",
-    title: "Synapse Digital (Pvt) Ltd | Web Development & Digital Marketing Sri Lanka",
+    title: "Web Design, Digital Marketing, AI & IT Solutions in Colombo | Synapse Digital",
     absoluteTitle: true,
     description:
-      "Synapse Digital helps businesses grow with professional website development, SEO, digital marketing, AI automation and website maintenance services in Sri Lanka and worldwide.",
+      "Synapse Digital is a Colombo agency for web design and development, digital marketing, SEO, AI chatbots and automation, and IT and network solutions for businesses across Sri Lanka.",
     name: "Home",
-    lastModified: "2026-11-27",
+    lastModified: "2026-11-28",
   },
   web: {
     path: "/website-development-sri-lanka",
-    title: "Website Development Sri Lanka | Business, E-Commerce & Web Apps",
+    title: "Web Design & Website Development Company in Sri Lanka",
     description:
-      "Website development in Sri Lanka: business websites, e-commerce stores, custom web applications and redesigns, built with Next.js to be fast, mobile-friendly and ready for Google.",
+      "Web design and website development in Colombo, Sri Lanka: business websites, e-commerce stores, custom web applications and redesigns that are fast, mobile-friendly and ready for Google.",
     name: "Website Development",
     lastModified: "2026-11-28",
   },
   marketing: {
     path: "/digital-marketing-sri-lanka",
-    title: "Digital Marketing Agency Sri Lanka | Social Media & Ads",
+    title: "Digital Marketing Agency in Colombo, Sri Lanka | Social Media & Ads",
     description:
-      "Digital marketing in Sri Lanka: social media management, Facebook and Instagram advertising, content marketing and campaign management that bring you real customers.",
+      "Digital marketing agency in Colombo, Sri Lanka: social media management, Facebook, Instagram, TikTok and Google ads, and content marketing that bring you real customers.",
     name: "Digital Marketing",
     lastModified: "2026-11-28",
   },
   seo: {
     path: "/seo-services-sri-lanka",
-    title: "SEO Services Sri Lanka | Technical, On-Page & Local SEO",
+    title: "SEO Services in Sri Lanka | SEO Company in Colombo",
     description:
-      "SEO services in Sri Lanka: keyword research, technical and on-page SEO, local SEO, website audits and monthly SEO to help customers find you on Google.",
+      "SEO services in Sri Lanka from a Colombo SEO company: keyword research, technical and on-page SEO, local SEO, website audits and monthly SEO to help customers find you on Google.",
     name: "SEO Services",
     lastModified: "2026-11-28",
   },
   ai: {
     path: "/ai-automation-services",
-    title: "AI Automation Services | AI Chatbots & Workflow Automation",
+    title: "AI Solutions & AI Chatbot Development in Sri Lanka",
     description:
-      "AI automation for businesses: AI chatbot development, workflow automation, AI integrations and custom AI solutions that save your team time.",
+      "AI solutions for businesses in Sri Lanka: AI chatbot development, workflow and business process automation, AI integrations and custom AI solutions, from our team in Colombo.",
     name: "AI Automation",
+    lastModified: "2026-11-28",
+  },
+  it: {
+    path: "/it-solutions-sri-lanka",
+    title: "IT Solutions in Sri Lanka | Business Networks & Wi-Fi Installation",
+    description:
+      "IT solutions for businesses in Colombo and across Sri Lanka: office network and Wi-Fi installation, cabling, routers and firewalls, plus custom software, websites and AI from one team.",
+    name: "IT Solutions",
     lastModified: "2026-11-28",
   },
   maintenance: {
     path: "/website-maintenance",
-    title: "Website Maintenance Services | Updates, Security & Backups",
+    title: "Website Maintenance Services in Sri Lanka | Updates, Security & Backups",
     description:
-      "Monthly website maintenance: security updates, backups, performance optimization, bug fixing and monitoring, so your website stays fast, safe and working.",
+      "Monthly website maintenance in Sri Lanka: security updates, backups, performance optimization, bug fixing and monitoring, so your website stays fast, safe and working.",
     name: "Website Maintenance",
     lastModified: "2026-11-28",
   },
@@ -110,7 +132,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     path: "/about",
     title: "About Us | Meet the Team",
     description:
-      "Synapse Digital (Pvt) Ltd is a Colombo-based web development and digital marketing company. Meet our leaders and learn how we work.",
+      "Synapse Digital (Pvt) Ltd is a Colombo-based web development, digital marketing, AI and IT solutions company. Meet our leaders and learn how we work.",
     name: "About",
     lastModified: "2026-11-27",
   },
@@ -221,6 +243,7 @@ export function organizationSchema() {
     "@id": ORG_ID,
     name: SITE_NAME,
     legalName: LEGAL_NAME,
+    description: PAGES.home.description,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-stacked-black.png`,
     image: `${SITE_URL}/og-image.png`,
@@ -228,10 +251,33 @@ export function organizationSchema() {
     telephone: CONTACT_PHONE,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Colombo",
-      addressCountry: "LK",
+      streetAddress: ADDRESS.street,
+      addressLocality: ADDRESS.city,
+      addressRegion: "Western Province",
+      addressCountry: ADDRESS.country,
     },
-    areaServed: ["Sri Lanka", "United Kingdom", "United States", "Australia"],
+    geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
+    hasMap: ADDRESS.mapsUrl,
+    areaServed: [
+      { "@type": "City", name: "Colombo" },
+      { "@type": "Country", name: "Sri Lanka" },
+      "United Kingdom",
+      "United States",
+      "Australia",
+    ],
+    knowsAbout: [
+      "Web design",
+      "Website development",
+      "E-commerce development",
+      "Web application development",
+      "Digital marketing",
+      "Social media marketing",
+      "Search engine optimization",
+      "AI chatbots",
+      "Business process automation",
+      "Network installation",
+      "Business Wi-Fi",
+    ],
     sameAs: SOCIAL_PROFILES,
     contactPoint: {
       "@type": "ContactPoint",
@@ -298,6 +344,19 @@ export function serviceSchema(key: PageKey, serviceType: string, offers: string[
         itemOffered: { "@type": "Service", name },
       })),
     },
+  };
+}
+
+/** FAQ structured data. Only for questions and answers that are visible on the same page. */
+export function faqSchema(key: PageKey, faqs: { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl(PAGES[key].path)}#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 }
 

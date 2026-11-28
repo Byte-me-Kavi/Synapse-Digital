@@ -4,7 +4,7 @@ import "./globals.css";
 import JsonLd from "@/components/seo/JsonLd";
 import Analytics, { GtmNoScript } from "@/components/seo/Analytics";
 import CookieBanner from "@/components/CookieBanner";
-import { PAGES, SITE_URL, TITLE_BRAND, graph, organizationSchema } from "@/lib/seo";
+import { GEO, PAGES, SITE_URL, TITLE_BRAND, graph, organizationSchema } from "@/lib/seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactDock from "@/components/ContactDock";
@@ -46,20 +46,8 @@ export const metadata: Metadata = {
     default: PAGES.home.title,
     template: `%s | ${TITLE_BRAND}`,
   },
-  description:
-    "Synapse Digital helps businesses grow with professional website development, SEO, digital marketing, AI automation and website maintenance services in Sri Lanka and worldwide.",
-  keywords: [
-    "Web Design Sri Lanka",
-    "Digital Marketing Agency Colombo",
-    "SEO Services Sri Lanka",
-    "Social Media Management",
-    "AI Chatbot Development",
-    "AI Workflow Automation",
-    "Business Wi-Fi & Network Installation",
-    "Website UX Consulting",
-    "Web Development Company",
-    "Next.js Developers",
-  ],
+  // No `keywords` tag: Google ignores it. Rankings come from page titles, headings and content.
+  description: PAGES.home.description,
   authors: [{ name: "Synapse Digital (Pvt) Ltd", url: SITE_URL }],
   creator: "Synapse Digital (Pvt) Ltd",
   publisher: "Synapse Digital (Pvt) Ltd",
@@ -90,8 +78,8 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "LK-1", // Western Province
     "geo.placename": "Colombo",
-    "geo.position": "6.9271;79.8612", // Colombo
-    ICBM: "6.9271, 79.8612",
+    "geo.position": `${GEO.lat};${GEO.lng}`, // UCSC, Reid Ave, Colombo 7
+    ICBM: `${GEO.lat}, ${GEO.lng}`,
   },
 };
 

@@ -80,9 +80,9 @@ export default function AIClient() {
   return (
     <>
       <PageHero
-        eyebrow="AI Automation Services"
-        lead="AI Is The New"
-        accent="Electricity."
+        eyebrow="AI Is The New Electricity"
+        lead="AI Solutions & Automation"
+        accent="in Sri Lanka"
         description={
           <>
             <span className="block italic text-fg/90">

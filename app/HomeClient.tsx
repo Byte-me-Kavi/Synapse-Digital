@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import Button from "@/components/Button";
 import ClientMarquee from "@/components/ClientMarquee";
@@ -9,7 +10,10 @@ import ServicesMorph, { type MorphService } from "@/components/home/ServicesMorp
 import TechStackGrid from "@/components/TechStackGrid";
 import Aurora from "@/components/ui/Aurora";
 import CTASection from "@/components/ui/CTASection";
-import { EASE_OUT_EXPO, Magnetic, RevealText } from "@/components/motion/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
+import FAQSection, { type FAQ } from "@/components/services/FAQSection";
+import { EASE_OUT_EXPO, Magnetic, Reveal, RevealText } from "@/components/motion/Reveal";
+import { servicePath } from "@/lib/services";
 import { getIntroDelay } from "@/components/IntroOverlay";
 import Slogan from "@/components/Slogan";
 
@@ -51,12 +55,12 @@ const services: MorphService[] = [
     title: "Network Infrastructure",
     description: "Fast, secure Wi-Fi and networks for offices, shops and venues.",
     included: ["Site survey & access point setup", "Cabling, routers & firewalls", "Separate staff & guest Wi-Fi"],
-    href: "/contact",
-    cta: "Get a Quote",
+    href: "/it-solutions-sri-lanka",
+    cta: "See IT solutions",
   },
 ];
 
-export default function HomeClient() {
+export default function HomeClient({ faqs }: { faqs: FAQ[] }) {
   return (
     <>
       <Hero />
@@ -65,8 +69,11 @@ export default function HomeClient() {
       {/* ── What we do: neurons morph into each service ── */}
       <ServicesMorph services={services} index="01" />
 
-      <TechStackGrid index="02" />
+      <AgencyIntro />
 
+      <TechStackGrid index="03" />
+
+      <FAQSection index="04" faqs={faqs} />
 
       <CTASection
         lead="Ready to Get More"
@@ -77,6 +84,68 @@ export default function HomeClient() {
         secondary={{ label: "Schedule a Call", href: "/contact" }}
       />
     </>
+  );
+}
+
+/* ───────────────────────── Agency intro ─────────────────────────
+ * Plain, crawlable copy that says who we are, where we are and what we do,
+ * with descriptive links to each service page. */
+function AgencyIntro() {
+  const link = "link-underline text-fg";
+  return (
+    <section className="border-y border-line bg-bg-soft py-24 md:py-32">
+      <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+        <SectionHeading
+          index="02"
+          eyebrow="Who we are"
+          lead="A Colombo Agency for"
+          accent="Web, Marketing, AI & IT"
+          className="lg:sticky lg:top-32 lg:self-start"
+        />
+        <Reveal className="space-y-6 text-lg leading-relaxed text-muted">
+          <p>
+            Synapse Digital (Pvt) Ltd is a web development, digital marketing and IT solutions company based in Colombo 7,
+            Sri Lanka. We help small and growing businesses get online, get found and get more customers, with one team
+            for the website, the marketing, the AI and the network behind it.
+          </p>
+          <p>
+            Our{" "}
+            <Link href={servicePath("web")} className={link}>
+              web design and development
+            </Link>{" "}
+            team builds business websites, e-commerce stores and custom web applications that are fast on mobile and
+            ready for Google. To bring in visitors, we offer{" "}
+            <Link href={servicePath("seo")} className={link}>
+              SEO services in Sri Lanka
+            </Link>{" "}
+            and{" "}
+            <Link href={servicePath("marketing")} className={link}>
+              digital marketing
+            </Link>
+            : social media management and ads on Facebook, Instagram, TikTok and Google.
+          </p>
+          <p>
+            For businesses ready to work smarter, we build{" "}
+            <Link href={servicePath("ai")} className={link}>
+              AI solutions
+            </Link>
+            , from chatbots that answer customers 24/7 to automations that remove repetitive work. Our{" "}
+            <Link href={servicePath("it")} className={link}>
+              IT solutions
+            </Link>{" "}
+            cover business network and Wi-Fi installation for offices, shops and venues, and{" "}
+            <Link href={servicePath("maintenance")} className={link}>
+              website maintenance
+            </Link>{" "}
+            keeps everything secure and up to date after launch.
+          </p>
+          <p>
+            We work with businesses across Colombo and the rest of Sri Lanka, and with clients in the UK, the US and
+            Australia. Every project starts with a free consultation and a clear quote.
+          </p>
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -122,8 +191,9 @@ function Hero() {
             transition={{ duration: 1, delay: d + 0.3, ease: EASE_OUT_EXPO }}
             className="mt-8 max-w-xl text-xl font-normal leading-snug tracking-[-0.01em] text-muted md:text-2xl lg:mt-10 lg:text-[1.75rem] lg:leading-snug"
           >
-            Grow Your Business with <span className="text-fg">Web Development</span> &amp;{" "}
-            <span className="text-fg">Digital Marketing</span>
+            <span className="text-fg">Web Development</span>, <span className="text-fg">Digital Marketing</span>,{" "}
+            <span className="text-fg">AI</span> &amp; <span className="text-fg">IT Solutions</span> for businesses in
+            Colombo, Sri Lanka
           </motion.h1>
 
           <motion.div

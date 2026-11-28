@@ -91,7 +91,7 @@ export default function SeoClient() {
         eyebrow="SEO Services"
         lead="SEO Services"
         accent="in Sri Lanka"
-        description="Get found on Google by the customers already searching for what you sell. Technical, on-page and local SEO, with clear monthly reporting."
+        description="Get found on Google by the customers already searching for what you sell. Technical, on-page and local SEO from a Colombo team, with clear monthly reporting."
       />
 
       <FeatureGrid

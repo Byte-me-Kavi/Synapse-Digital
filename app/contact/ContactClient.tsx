@@ -36,6 +36,7 @@ import { Magnetic, Reveal, Stagger, StaggerItem } from "@/components/motion/Reve
 import { cn } from "@/lib/utils";
 import { FAQList } from "@/components/services/FAQSection";
 import { trackEvent } from "@/lib/analytics";
+import { ADDRESS } from "@/lib/seo";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -50,8 +51,8 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    content: "Colombo, Sri Lanka",
-    link: "https://maps.google.com/?q=Colombo+Sri+Lanka",
+    content: ADDRESS.full,
+    link: ADDRESS.mapsUrl,
   },
   { icon: Clock, title: "Business Hours", content: "24/7 - All Days" },
 ];

@@ -3,7 +3,7 @@
  * Old URLs 301-redirect to these (see next.config.ts).
  */
 export interface ServiceLink {
-  key: "web" | "marketing" | "seo" | "ai" | "maintenance";
+  key: "web" | "marketing" | "seo" | "ai" | "it" | "maintenance";
   path: string;
   name: string;
   /** Short label for navigation */
@@ -39,6 +39,13 @@ export const SERVICES: ServiceLink[] = [
     name: "AI Automation",
     short: "AI Automation",
     blurb: "Chatbots and workflow automation",
+  },
+  {
+    key: "it",
+    path: "/it-solutions-sri-lanka",
+    name: "IT Solutions",
+    short: "IT Solutions",
+    blurb: "Business networks, Wi-Fi and IT setup",
   },
   {
     key: "maintenance",
