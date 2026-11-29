@@ -163,7 +163,7 @@ export default function RefundPolicyPage() {
               </a>
             </p>
             <p className="text-muted">
-              Phone: <a href="tel:+94702735724" className="text-accent-text hover:underline">+94 70 273 5724</a>
+              Phone: <a href="tel:+94769082192" className="text-accent-text hover:underline">+94 76 908 2192</a>
             </p>
             <p className="text-muted">{ADDRESS.full}, Sri Lanka</p>
             <p className="text-muted text-sm mt-2">Available 24/7 - All Days</p>

@@ -8,8 +8,8 @@ import { SiWhatsapp } from "react-icons/si";
 import { cn } from "@/lib/utils";
 
 const ACTIONS = [
-  { icon: Phone, label: "Call Us", href: "tel:+94702735724" },
-  { icon: SiWhatsapp, label: "WhatsApp", href: "https://wa.me/94702735724" },
+  { icon: Phone, label: "Call Us", href: "tel:+94769082192" },
+  { icon: SiWhatsapp, label: "WhatsApp", href: "https://wa.me/94769082192" },
   { icon: Mail, label: "Email", href: "mailto:synapsedigitaldev@gmail.com" },
   { icon: FileText, label: "Contact Form", href: "/contact" },
 ];

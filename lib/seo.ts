@@ -26,8 +26,8 @@ export const ADDRESS = {
 export const GEO = { lat: 6.9022, lng: 79.8612 } as const;
 
 export const CONTACT_EMAIL = "synapsedigitaldev@gmail.com";
-export const CONTACT_PHONE = "+94702735724";
-export const WHATSAPP_URL = "https://wa.me/94702735724";
+export const CONTACT_PHONE = "+94769082192";
+export const WHATSAPP_URL = "https://wa.me/94769082192";
 
 /** Only real, active profiles belong here (used for schema.org sameAs). */
 export const SOCIAL_PROFILES = [

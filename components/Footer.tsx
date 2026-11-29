@@ -28,7 +28,7 @@ const LINKS = {
 const SOCIALS = [
   { icon: SiFacebook, href: "https://www.facebook.com/profile.php?id=61585913559432", label: "Facebook" },
   { icon: SiTiktok, href: "https://www.tiktok.com/@synapse_digital_dev", label: "TikTok" },
-  { icon: SiWhatsapp, href: "https://wa.me/94702735724", label: "WhatsApp" },
+  { icon: SiWhatsapp, href: "https://wa.me/94769082192", label: "WhatsApp" },
   { icon: Mail, href: "mailto:synapsedigitaldev@gmail.com", label: "Email" },
 ];
 
@@ -110,8 +110,8 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="tel:+94702735724" className="link-underline text-[0.95rem] text-muted hover:text-fg">
-                +94 70 273 5724
+              <a href="tel:+94769082192" className="link-underline text-[0.95rem] text-muted hover:text-fg">
+                +94 76 908 2192
               </a>
             </li>
             <li>

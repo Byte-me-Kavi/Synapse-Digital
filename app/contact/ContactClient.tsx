@@ -47,7 +47,7 @@ const contactInfo = [
     content: "synapsedigitaldev@gmail.com",
     link: "mailto:synapsedigitaldev@gmail.com",
   },
-  { icon: Phone, title: "Call Us", content: "+94 70 273 5724", link: "tel:+94702735724" },
+  { icon: Phone, title: "Call Us", content: "+94 76 908 2192", link: "tel:+94769082192" },
   {
     icon: MapPin,
     title: "Visit Us",
