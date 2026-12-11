@@ -7,7 +7,7 @@ import { CookieSettingsLink } from "./CookieBanner";
 import { TRACKING_ENABLED } from "@/lib/tracking";
 import { getPublishedPosts } from "@/lib/blog";
 import { SERVICES } from "@/lib/services";
-import { ADDRESS } from "@/lib/seo";
+import { ADDRESS, COMPANY_REG } from "@/lib/seo";
 import { Reveal } from "./motion/Reveal";
 import EmblemWatermark from "@/components/ui/EmblemWatermark";
 
@@ -161,7 +161,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-20 flex flex-col gap-3 border-t border-line pt-8 text-sm text-subtle md:flex-row md:items-center md:justify-between">
-          <p>© {year} Synapse Digital (Pvt) Ltd. All rights reserved.</p>
+          <p>© {year} Synapse Digital (Pvt) Ltd. Company No. {COMPANY_REG.number}. All rights reserved.</p>
           <p>Powered by Synapse Digital</p>
         </div>
       </div>

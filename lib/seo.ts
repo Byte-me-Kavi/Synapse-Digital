@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LEADERS } from "./leaders";
 
 /**
  * Single source of truth for SEO: the canonical origin, every indexable page
@@ -12,6 +13,14 @@ export const SITE_NAME = "Synapse Digital";
 export const LEGAL_NAME = "Synapse Digital (Pvt) Ltd";
 /** Brand shown in page titles and social cards (legal name builds trust in search results). */
 export const TITLE_BRAND = LEGAL_NAME;
+/** Business registration (Certificate of Incorporation, Companies Act No. 7 of 2007). */
+export const COMPANY_REG = {
+  number: "PV 00383303",
+  incorporated: "2026-12-10",
+  incorporatedLabel: "10 December 2026",
+  registry: "Department of the Registrar of Companies, Sri Lanka",
+  type: "Private limited company",
+} as const;
 /** Office address: used in the footer, contact page, legal pages and structured data. */
 export const ADDRESS = {
   street: "UCSC Building Complex, 35 Reid Ave",
@@ -132,9 +141,9 @@ export const PAGES: Record<PageKey, PageSeo> = {
     path: "/about",
     title: "About Us | Meet the Team",
     description:
-      "Synapse Digital (Pvt) Ltd is a Colombo-based web development, digital marketing, AI and IT solutions company. Meet our leaders and learn how we work.",
+      "Synapse Digital (Pvt) Ltd (company no. PV 00383303) is a registered Colombo web development, digital marketing, AI and IT company. Meet our team.",
     name: "About",
-    lastModified: "2026-11-27",
+    lastModified: "2026-12-11",
   },
   contact: {
     path: "/contact",
@@ -149,21 +158,21 @@ export const PAGES: Record<PageKey, PageSeo> = {
     title: "Privacy Policy",
     description: "How Synapse Digital collects, uses and protects your personal information.",
     name: "Privacy Policy",
-    lastModified: "2026-11-27",
+    lastModified: "2026-12-11",
   },
   terms: {
     path: "/terms",
     title: "Terms of Service",
     description: "The terms that apply to projects and services provided by Synapse Digital (Pvt) Ltd.",
     name: "Terms of Service",
-    lastModified: "2026-11-26",
+    lastModified: "2026-12-11",
   },
   refund: {
     path: "/refund-policy",
     title: "Refund Policy",
     description: "Synapse Digital's refund policy for custom quotes, deposits and project cancellations.",
     name: "Refund Policy",
-    lastModified: "2026-11-26",
+    lastModified: "2026-12-11",
   },
 };
 
@@ -243,7 +252,18 @@ export function organizationSchema() {
     "@id": ORG_ID,
     name: SITE_NAME,
     legalName: LEGAL_NAME,
+    alternateName: LEGAL_NAME,
     description: PAGES.home.description,
+    // Registered company: lets search engines and AI assistants verify the business
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "Company registration number (Sri Lanka)",
+      name: "Company number",
+      value: COMPANY_REG.number,
+    },
+    foundingDate: COMPANY_REG.incorporated,
+    foundingLocation: { "@type": "Place", name: "Colombo, Sri Lanka" },
+    member: LEADER_REFS,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo-stacked-black.png`,
     image: `${SITE_URL}/og-image.png`,
@@ -288,6 +308,10 @@ export function organizationSchema() {
     },
   };
 }
+
+/** Stable @id for a leader's Person entity (defined in full on /about). */
+export const personId = (name: string) => `${SITE_URL}/about#${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const LEADER_REFS = LEADERS.map((l) => ({ "@type": "Person", "@id": personId(l.name), name: l.name, jobTitle: l.role }));
 
 /** Site name for Google (must live on the home page). */
 export function websiteSchema() {

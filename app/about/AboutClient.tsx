@@ -11,6 +11,7 @@ import EmblemWatermark from "@/components/ui/EmblemWatermark";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { BentoCard, BentoGrid } from "@/components/bento/Bento";
 import { FastVisual, PricingVisual, ResultsVisual } from "@/components/bento/visuals";
+import { ADDRESS, COMPANY_REG, LEGAL_NAME } from "@/lib/seo";
 
 const values = [
   {
@@ -146,6 +147,34 @@ export default function AboutClient() {
             align="center"
           />
           <LeaderNetwork leaders={LEADERS} />
+        </div>
+      </section>
+
+      {/* Company details: plain, verifiable facts (also read by search engines and AI assistants) */}
+      <section className="border-t border-line py-20 md:py-24" aria-labelledby="company-details">
+        <div className="container-x">
+          <Reveal>
+            <h2 id="company-details" className="text-3xl font-medium tracking-[-0.03em] text-fg md:text-4xl">
+              Company details
+            </h2>
+            <p className="mt-4 max-w-[60ch] text-muted">
+              {LEGAL_NAME} is a {COMPANY_REG.type.toLowerCase()} registered in Sri Lanka under the Companies Act
+              No. 7 of 2007.
+            </p>
+            <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Registered name", LEGAL_NAME],
+                ["Company number", COMPANY_REG.number],
+                ["Incorporated", COMPANY_REG.incorporatedLabel],
+                ["Registered office", `${ADDRESS.full}, Sri Lanka`],
+              ].map(([term, value]) => (
+                <div key={term} className="border-t border-line pt-4">
+                  <dt className="text-sm text-subtle">{term}</dt>
+                  <dd className="mt-1.5 text-lg font-medium text-fg">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </section>
 

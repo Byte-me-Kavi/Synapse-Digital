@@ -1,7 +1,7 @@
 "use client";
 
 import LegalShell, { LegalSection } from "@/components/legal/LegalShell";
-import { ADDRESS } from "@/lib/seo";
+import { ADDRESS, COMPANY_REG } from "@/lib/seo";
 import Button from "@/components/Button";
 import { CheckCircle2 } from "lucide-react";
 
@@ -165,6 +165,7 @@ export default function RefundPolicyPage() {
             <p className="text-muted">
               Phone: <a href="tel:+94769082192" className="text-accent-text hover:underline">+94 76 908 2192</a>
             </p>
+            <p className="text-muted">Synapse Digital (Pvt) Ltd, Company No. {COMPANY_REG.number}</p>
             <p className="text-muted">{ADDRESS.full}, Sri Lanka</p>
             <p className="text-muted text-sm mt-2">Available 24/7 - All Days</p>
           </div>

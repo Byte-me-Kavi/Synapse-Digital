@@ -1,7 +1,7 @@
 "use client";
 
 import LegalShell, { LegalSection } from "@/components/legal/LegalShell";
-import { ADDRESS } from "@/lib/seo";
+import { ADDRESS, COMPANY_REG } from "@/lib/seo";
 
 export default function TermsPage() {
   const lastUpdated = "December 24, 2024";
@@ -15,7 +15,7 @@ export default function TermsPage() {
         <LegalSection>
           <h2>1. Agreement to Terms</h2>
           <p>
-            By accessing or using Synapse Digital&apos;s services, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using our services.
+            These Terms are between you and Synapse Digital (Pvt) Ltd (&quot;Synapse Digital&quot;, &quot;we&quot;), a private limited company registered in Sri Lanka (Company No. {COMPANY_REG.number}). By accessing or using Synapse Digital&apos;s services, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using our services.
           </p>
         </LegalSection>
 
@@ -164,6 +164,7 @@ export default function TermsPage() {
             <p className="text-muted">
               Phone: <a href="tel:+94769082192" className="text-accent-text hover:underline">+94 76 908 2192</a>
             </p>
+            <p className="text-muted">Synapse Digital (Pvt) Ltd, Company No. {COMPANY_REG.number}</p>
             <p className="text-muted">{ADDRESS.full}, Sri Lanka</p>
           </div>
         </LegalSection>

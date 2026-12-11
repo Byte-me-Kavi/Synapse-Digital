@@ -1,7 +1,7 @@
 "use client";
 
 import LegalShell, { LegalSection } from "@/components/legal/LegalShell";
-import { ADDRESS } from "@/lib/seo";
+import { ADDRESS, COMPANY_REG } from "@/lib/seo";
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = "November 27, 2026";
@@ -152,6 +152,7 @@ export default function PrivacyPolicyPage() {
             <p className="text-muted">
               Phone: <a href="tel:+94769082192" className="text-accent-text hover:underline">+94 76 908 2192</a>
             </p>
+            <p className="text-muted">Synapse Digital (Pvt) Ltd, Company No. {COMPANY_REG.number}</p>
             <p className="text-muted">{ADDRESS.full}, Sri Lanka</p>
           </div>
         </LegalSection>
