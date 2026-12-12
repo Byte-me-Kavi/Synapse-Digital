@@ -79,7 +79,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     description:
       "Synapse Digital is a Colombo agency for web design and development, digital marketing, SEO, AI chatbots and automation, and IT and network solutions for businesses across Sri Lanka.",
     name: "Home",
-    lastModified: "2026-11-28",
+    lastModified: "2026-12-12",
   },
   web: {
     path: "/website-development-sri-lanka",
@@ -87,7 +87,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     description:
       "Web design and website development in Colombo, Sri Lanka: business websites, e-commerce stores, custom web applications and redesigns that are fast, mobile-friendly and ready for Google.",
     name: "Website Development",
-    lastModified: "2026-11-28",
+    lastModified: "2026-12-12",
   },
   marketing: {
     path: "/digital-marketing-sri-lanka",
@@ -95,7 +95,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
     description:
       "Digital marketing agency in Colombo, Sri Lanka: social media management, Facebook, Instagram, TikTok and Google ads, and content marketing that bring you real customers.",
     name: "Digital Marketing",
-    lastModified: "2026-11-28",
+    lastModified: "2026-12-12",
   },
   seo: {
     path: "/seo-services-sri-lanka",
@@ -131,11 +131,11 @@ export const PAGES: Record<PageKey, PageSeo> = {
   },
   projects: {
     path: "/projects",
-    title: "Our Work | Website Projects & Case Studies",
+    title: "Our Work | Websites & Social Media Management",
     description:
-      "Case studies of websites built by Synapse Digital for businesses in Sri Lanka, from an HVAC manufacturer to a fire safety company, plus our own analytics platform.",
+      "Explore Synapse Digital’s websites, social media management and analytics platform, including the Kandyan Arts online store and Facebook page.",
     name: "Projects",
-    lastModified: "2026-11-27",
+    lastModified: "2026-12-12",
   },
   about: {
     path: "/about",

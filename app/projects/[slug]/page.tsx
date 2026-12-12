@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProject(slug);
   if (!p) return {};
   return buildMetadata({
-    title: `${p.name} Website Case Study`,
+    title: `${p.name} Website${p.managedFacebook ? " & Social Media Management" : ""} Case Study`,
     description: p.summary,
     path: `/projects/${p.slug}`,
     image: p.screenshots.desktop,
@@ -38,12 +38,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {
             "@type": "CreativeWork",
             "@id": `${absoluteUrl(path)}#work`,
-            name: `${p.name} website`,
+            name: `${p.name} website${p.managedFacebook ? " and social media management" : ""}`,
             description: p.summary,
             url: absoluteUrl(path),
             image: absoluteUrl(p.screenshots.desktop),
             creator: { "@id": ORG_ID },
-            about: { "@type": "Organization", name: p.client, url: p.url },
+            about: { "@type": "Organization", name: p.client, url: p.url, sameAs: p.managedFacebook },
             keywords: p.tech.join(", "),
           }
         )}

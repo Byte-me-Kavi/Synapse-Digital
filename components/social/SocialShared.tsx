@@ -1,6 +1,9 @@
 "use client";
 
 import { SiFacebook, SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
+import Image from "next/image";
+import Link from "next/link";
+import { CASE_STUDIES } from "@/lib/projects";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import SectionHeading from "@/components/ui/SectionHeading";
 import SpotlightCard from "@/components/ui/SpotlightCard";
@@ -82,6 +85,27 @@ export function CaseStudies({ index, className }: { index: string; className?: s
     <section className={className ?? "py-24 md:py-32"}>
       <div className="container-x">
         <SectionHeading index={index} eyebrow="Results" lead="Success" accent="Stories" className="mb-14 md:mb-16" />
+        {CASE_STUDIES.map((project) => project.managedFacebook && (
+          <article key={project.slug} className="mb-4 flex flex-col gap-6 rounded-3xl border border-line bg-surface p-7 md:flex-row md:items-center md:p-9">
+            {project.logo && (
+              <Image src={project.logo.src} alt="" width={84} height={84} className="rounded-2xl bg-white p-3" />
+            )}
+            <div className="flex-1">
+              <p className="eyebrow mb-2 text-accent-text">Social media management</p>
+              <h3 className="text-2xl font-medium tracking-tight text-fg">{project.name}</h3>
+              <p className="mt-2 max-w-xl leading-relaxed text-muted">{project.summary}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 md:flex-col">
+              <a href={project.managedFacebook} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg">
+                <SiFacebook aria-hidden /> View Facebook Page
+              </a>
+              <Link href={`/projects/${project.slug}`} className="link-underline text-sm font-medium text-accent-text">
+                Read case study
+              </Link>
+            </div>
+          </article>
+        ))}
         <Stagger className="grid gap-4 md:grid-cols-3">
           {caseStudies.map((s) => (
             <StaggerItem key={s.brand} className="h-full">

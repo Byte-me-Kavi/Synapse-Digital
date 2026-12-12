@@ -1,11 +1,10 @@
 import Image from "next/image";
+import { CASE_STUDIES } from "@/lib/projects";
 import { Reveal } from "./motion/Reveal";
 
-const clients = [
-  { name: "New Kandy Fire", logo: "/companies/new-kandy-fire.png", w: 1406, h: 399 },
-  { name: "Mindspex Academy", logo: "/companies/mindspex.webp", w: 486, h: 270 },
-  { name: "Ceylon Air Duct", logo: "/companies/air-duct.png", w: 616, h: 405 },
-];
+const clients = CASE_STUDIES.flatMap(({ name, logo }) =>
+  logo ? [{ name, logo: logo.src, w: logo.w, h: logo.h }] : []
+);
 
 // Repeat so one half of the track always fills the viewport
 const track = [...clients, ...clients, ...clients, ...clients];

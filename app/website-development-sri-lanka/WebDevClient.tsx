@@ -269,7 +269,7 @@ export default function WebDevClient() {
       <section className="border-t border-line py-24">
         <div className="container-x">
           <SectionHeading index="07" eyebrow="Work" lead="Recent" accent="Websites" className="mb-12" />
-          <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {CASE_STUDIES.map((c) => (
               <Link key={c.slug} href={`/projects/${c.slug}`} className="group block">
                 <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-bg-soft">

@@ -18,6 +18,7 @@ export interface Project {
   location: string;
   status: string;
   url: string;
+  managedFacebook?: string;
   /** One-line summary for cards and meta descriptions */
   summary: string;
   logo?: { src: string; w: number; h: number };
@@ -44,6 +45,45 @@ export const CATEGORY_LABEL: Record<ProjectCategory, string> = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "kandyan-arts",
+    name: "Kandyan Arts",
+    client: "Kandyan Arts",
+    category: "web",
+    industry: "jewellery",
+    location: "Sri Lanka",
+    status: "Live",
+    url: "https://www.kandyanarts.lk/",
+    managedFacebook: "https://www.facebook.com/profile.php?id=61555918591535",
+    summary:
+      "We built the Kandyan Arts online store for made-to-order jewellery, medals and metal wall art. We also manage the brand’s Facebook page.",
+    logo: { src: "/companies/kandyan-arts.png", w: 512, h: 512 },
+    screenshots: {
+      desktop: "/projects/kandyan-arts-desktop.jpg",
+      mobile: "/projects/kandyan-arts-mobile.jpg",
+    },
+    tech: ["Next.js", "React"],
+    caseStudy: true,
+    overview: [
+      "Kandyan Arts makes personalised gifts in Sri Lanka. Customers can order a pendant with a name, a medal with a logo or a metal portrait based on a photo.",
+      "We built a store where shoppers can browse designs and personalise an item or request a custom piece. We also manage Kandyan Arts on Facebook, where customers can discover the brand’s work.",
+    ],
+    goals: [
+      "Make it easy to compare designs, materials and prices on a phone",
+      "Give customers a choice between personalising a listed design and requesting a custom order",
+      "Show delivery and payment options before checkout",
+    ],
+    features: [
+      { title: "Shop by category", description: "Shoppers can browse pendants, necklaces, medals and wall art with photos and prices in Sri Lankan rupees." },
+      { title: "Personalised orders", description: "Customers can choose a design to personalise or contact the team about a custom piece." },
+      { title: "Ordering and support", description: "The shop highlights islandwide delivery and cash on delivery, with WhatsApp help for product questions." },
+    ],
+    pages: ["Home", "Shop", "Custom orders", "About", "Contact", "Cart"],
+    services: [
+      { label: "Website Development", href: "/website-development-sri-lanka" },
+      { label: "Social Media Management", href: "/digital-marketing-sri-lanka" },
+    ],
+  },
   {
     slug: "ceylon-air-duct",
     name: "Ceylon Air Duct",

@@ -10,9 +10,10 @@ import CTASection from "@/components/ui/CTASection";
 import { CATEGORY_LABEL, PROJECTS, type ProjectCategory } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-const filters: { value: "all" | ProjectCategory; label: string }[] = [
+const filters: { value: "all" | "social" | ProjectCategory; label: string }[] = [
   { value: "all", label: "All Projects" },
   { value: "web", label: "Websites" },
+  { value: "social", label: "Social Media" },
   { value: "landing", label: "Landing Pages" },
   { value: "saas", label: "SaaS Platforms" },
 ];
@@ -21,16 +22,18 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function ProjectsClient() {
   const [filter, setFilter] = useState<(typeof filters)[number]["value"]>("all");
-  const filtered = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const filtered = PROJECTS.filter((p) =>
+    filter === "social" ? p.managedFacebook : filter === "all" || p.category === filter
+  );
 
   return (
     <>
-      <PageHero eyebrow="Work" lead="Our" accent="Projects" description="Explore our completed projects and live platforms">
+      <PageHero eyebrow="Work" lead="Our" accent="Projects" description="Explore the websites and platforms we’ve built and the social media pages we manage.">
         <LayoutGroup>
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-surface/70 p-1 backdrop-blur"
+            className="inline-flex flex-wrap justify-center gap-1 rounded-3xl border border-line bg-surface/70 p-1 backdrop-blur md:rounded-full"
           >
             {filters.map((f) => {
               const active = filter === f.value;
@@ -103,7 +106,7 @@ export default function ProjectsClient() {
 
                     <div className="px-1">
                       <p className="eyebrow mb-3 text-accent-text">
-                        {CATEGORY_LABEL[p.category]} · {p.industry}
+                        {CATEGORY_LABEL[p.category]}{p.managedFacebook && " · Social Media Management"} · {p.industry}
                       </p>
                       <h2 className="mb-3 text-2xl font-medium tracking-[-0.025em] text-fg md:text-3xl">
                         <Link
@@ -138,6 +141,12 @@ export default function ProjectsClient() {
                           Visit Website
                           <ArrowUpRight className="h-4 w-4" />
                         </a>
+                        {p.managedFacebook && (
+                          <a href={p.managedFacebook} target="_blank" rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-fg hover:text-accent-text">
+                            View Facebook Page <ArrowUpRight className="h-4 w-4" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </motion.article>

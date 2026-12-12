@@ -22,7 +22,7 @@ export default function CaseStudyView({ slug }: { slug: string }) {
     { label: "Client", value: p.client },
     { label: "Industry", value: p.industry },
     { label: "Location", value: p.location },
-    { label: "Type", value: CATEGORY_LABEL[p.category] },
+    { label: "Type", value: p.managedFacebook ? "Website & social media management" : CATEGORY_LABEL[p.category] },
   ];
 
   return (
@@ -50,7 +50,7 @@ export default function CaseStudyView({ slug }: { slug: string }) {
 
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
             <div>
-              <p className="eyebrow mb-5 text-accent-text">Case Study · {CATEGORY_LABEL[p.category]}</p>
+              <p className="eyebrow mb-5 text-accent-text">Case Study · {CATEGORY_LABEL[p.category]}{p.managedFacebook && " & Social Media"}</p>
               <motion.h1
                 initial={{ y: 14 }}
                 animate={{ y: 0 }}
@@ -64,6 +64,11 @@ export default function CaseStudyView({ slug }: { slug: string }) {
                 <Button href={p.url} size="lg" arrow>
                   Visit Live Site
                 </Button>
+                {p.managedFacebook && (
+                  <Button href={p.managedFacebook} size="lg" variant="secondary" arrow>
+                    View Facebook Page
+                  </Button>
+                )}
                 <Button href="/contact" size="lg" variant="secondary">
                   Start a Similar Project
                 </Button>
@@ -264,7 +269,7 @@ export default function CaseStudyView({ slug }: { slug: string }) {
       <section className="border-t border-line py-24">
         <div className="container-x">
           <SectionHeading eyebrow="More work" lead="Other" accent="Case Studies" className="mb-12" />
-          <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-3">
             {others.map((o) => (
               <Link key={o.slug} href={`/projects/${o.slug}`} className="group block">
                 <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-bg-soft">

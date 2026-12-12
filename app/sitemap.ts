@@ -8,7 +8,7 @@ import { PAGES, absoluteUrl } from "@/lib/seo";
  * page's last content change — Google uses lastmod only when it is accurate,
  * and ignores priority/changefreq.
  */
-const CASE_STUDIES_UPDATED = "2026-11-27";
+const CASE_STUDIES_UPDATED = "2026-12-12";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const day = (d: string) => new Date(`${d}T00:00:00Z`);
